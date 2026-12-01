@@ -1,0 +1,6 @@
+# Пустые задачи без шаблона отключены. Адрес сайта подставляет _tools/set-domain.ps1.
+blank_issues_enabled: false
+contact_links:
+  - name: Написать приватно
+    url: https://dbhealthmonitor.com/#feedback
+    about: Форма на сайте, сообщение увидит только автор. Подходит, если не хотите писать публично.

@@ -1,0 +1,25 @@
+name: Идея
+description: Предложить новую возможность или улучшение
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Идеи помогают решить, что делать дальше. Обещать реализацию не можем, но всё читаем.
+        Не вставляйте внутренние данные вашей компании: задача публичная.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую задачу хотите решить
+      description: Что сейчас неудобно или невозможно
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Как это могло бы выглядеть
+  - type: input
+    id: version
+    attributes:
+      label: Версия DBHealth
+      placeholder: "0.2.0"

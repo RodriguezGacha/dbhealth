@@ -1,0 +1,57 @@
+name: Ошибка
+description: Что-то работает не так, как ожидалось
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо, что нашли время написать. DBHealth распространяется «как есть», **поддержки нет**:
+        каждое сообщение читаем, но ответ и сроки исправления не гарантируем.
+
+        ⚠️ Задача публичная. Не вставляйте имена серверов, домены, тексты запросов, учётные данные
+        и другие внутренние сведения вашей компании. Опишите проблему своими словами.
+  - type: input
+    id: version
+    attributes:
+      label: Версия DBHealth
+      description: Внизу слева в портале («Версия 0.2.0 · сборка …»)
+      placeholder: "0.2.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Где проблема
+      options:
+        - Установка или обновление (Setup)
+        - Обзор / экземпляры
+        - Хосты (WinRM, CPU, память, диски)
+        - Query Insights / Query Explorer
+        - Алерты
+        - Рост баз / резервные копии
+        - Администрирование, вход, права
+        - Другое
+    validations:
+      required: true
+  - type: dropdown
+    id: engine
+    attributes:
+      label: СУБД
+      multiple: true
+      options:
+        - SQL Server
+        - PostgreSQL
+        - Не относится
+  - type: textarea
+    id: what
+    attributes:
+      label: Что произошло
+      description: Что делали, что увидели, что ожидали увидеть
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Подробности
+      description: Текст ошибки, фрагмент журнала (`<папка>\logs\setup-*.log`, журнал событий Application). Уберите из него имена серверов и учёток.
+      render: text

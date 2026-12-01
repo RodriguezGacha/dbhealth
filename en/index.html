@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en" class="no-js" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DBHealth: free SQL Server and PostgreSQL monitoring</title>
+<meta name="description" content="DBHealth is free, self-hosted performance monitoring for SQL Server and PostgreSQL: fleet overview, heavy queries, waits and blocking, host CPU, memory and disks, database growth, alerts and backups.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="DBHealth: SQL Server and PostgreSQL monitoring">
+<meta property="og:description" content="Free self-hosted database monitoring in the spirit of Foglight and Spotlight.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DBHealth">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://dbhealthmonitor.com/en/">
+<meta property="og:image" content="https://dbhealthmonitor.com/assets/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dbhealthmonitor.com/en/">
+<link rel="alternate" hreflang="ru" href="https://dbhealthmonitor.com/">
+<link rel="alternate" hreflang="en" href="https://dbhealthmonitor.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://dbhealthmonitor.com/">
+<link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script>(function(){try{var q=/[?&]theme=(light|dark)/.exec(location.search),t=q?q[1]:localStorage.getItem("dbhealth.site.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<script src="../config.js" defer></script>
+<script src="../assets/qr.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="DBHealth, back to top"><img src="../assets/img/logo.svg" alt="" width="34" height="34"><span>DB<span class="acc">Health</span><small>database monitoring</small></span></a>
+    <nav class="menu" id="menu" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#scenarios">Use cases</a>
+      <a href="#how">How it works</a>
+      <a href="#install">Install</a>
+      <a href="#download">Download</a>
+      <a href="#donate">Support us</a>
+      <a href="#feedback">Feedback</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <span class="grow"></span>
+    <div class="top-tools">
+      <div class="lang" data-langs hidden></div>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      </button>
+      <a class="btn pri sm btn-dl" href="#download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download</a>
+      <button class="icon-btn burger" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="pills">
+        <span class="badge ok">Free</span>
+        <span class="badge ms"><svg viewBox="0 0 24 24"><path d="M4 6v12c0 1.9 3.6 3.4 8 3.4s8-1.5 8-3.4V6" fill="#b3201e"/><ellipse cx="12" cy="6" rx="8" ry="3.2" fill="#e5483f"/><path d="M7.2 17.6c2.4-2.6 5.4.9 9.6-2.2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>SQL Server</span>
+        <span class="badge pg"><svg viewBox="0 0 24 24"><circle cx="14.2" cy="9.8" r="6.6" fill="#336791" stroke="#fff" stroke-width="1.1"/><path d="M8.6 3.9c-3 0-5.1 2.6-5.1 6.1 0 3.6 2.3 6.4 5.1 6.4 1.7 0 2.7-1.4 2.7-3.2V7.4c0-2-1.1-3.5-2.7-3.5z" fill="#336791" stroke="#fff" stroke-width="1.1"/><circle cx="16.6" cy="8.2" r="1.05" fill="#fff"/></svg>PostgreSQL</span>
+        <span class="badge">Version <span data-dl-version>0.2.0</span></span>
+      </div>
+      <h1>See <span class="acc">what is slowing down</span> your databases, and why</h1>
+      <p class="lead">Free performance monitoring for SQL Server and PostgreSQL in the spirit of Foglight and Spotlight. It runs on your own server, and your data never leaves your network.</p>
+      <div class="cta">
+        <a class="btn pri lg" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for free</a>
+        <a class="btn lg" href="#scenarios">What can it do</a>
+      </div>
+      <div class="facts">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg>No agents on database servers</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg>A year of history</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg>Kerberos / NTLM sign-in</span>
+      </div>
+    </div>
+
+    <!-- Portal mock-up (demo data, made-up names). The product UI itself is in Russian. -->
+    <div class="win" role="img" aria-label="DBHealth portal: fleet overview with a CPU heat map">
+      <div class="win-bar"><i></i><i></i><i></i>
+        <span class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>dbhealth.contoso.local:8443</span>
+      </div>
+      <div class="app">
+        <aside class="app-side">
+          <div class="app-logo"><img src="../assets/img/logo.svg" alt=""><span>DB<span class="acc">Health</span></span></div>
+          <div class="app-nh">Monitoring</div>
+          <div class="app-ni on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="5" height="5" rx="1.2"/><rect x="9.5" y="3" width="5" height="5" rx="1.2" opacity=".55"/><rect x="16" y="3" width="5" height="5" rx="1.2"/><rect x="3" y="9.5" width="5" height="5" rx="1.2" opacity=".55"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2"/><rect x="16" y="9.5" width="5" height="5" rx="1.2" opacity=".55"/><rect x="3" y="16" width="5" height="5" rx="1.2"/><rect x="9.5" y="16" width="5" height="5" rx="1.2" opacity=".55"/><rect x="16" y="16" width="5" height="5" rx="1.2"/></svg>Overview</div>
+          <div class="app-ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V5.5"/><path d="M4 12v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V12"/></svg>Instances</div>
+          <div class="app-ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3.5" width="18" height="7" rx="2"/><rect x="3" y="13.5" width="18" height="7" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg>Hosts</div>
+          <div class="app-ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>Alerts<span class="badge">3</span></div>
+          <div class="app-nh">Analytics</div>
+          <div class="app-ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>Query Insights</div>
+          <div class="app-ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V5.5"/><path d="M4 12v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V12"/></svg>Query Explorer</div>
+          <div class="app-nh">System</div>
+          <div class="app-ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>Alert templates</div>
+        </aside>
+        <div class="app-main">
+          <div class="app-h"><b>Overview</b><span class="grow"></span><span class="seg"><span>1 h</span><span class="on">24 h</span><span>7 d</span></span></div>
+          <div class="kpis">
+            <div class="kpi"><b>24</b><span>Instances</span></div>
+            <div class="kpi"><b>18</b><span>Hosts</span></div>
+            <div class="kpi"><b style="color:var(--crit-text)">3</b><span>Active alerts</span></div>
+            <div class="kpi"><b>1.2<small class="muted" style="font-size:11px"> TB</small></b><span>Database size</span></div>
+          </div>
+          <div class="tiles">
+            <div class="tile c-good"><div class="tt">SRV-DB01</div><div class="val">34<small>% CPU</small></div><div class="meter"><i style="width:34%"></i></div></div>
+            <div class="tile c-warn"><div class="tt">SRV-DB02</div><div class="val">82<small>% CPU</small></div><div class="meter"><i style="width:82%"></i></div></div>
+            <div class="tile c-good"><div class="tt">PG-APP01</div><div class="val">21<small>% CPU</small></div><div class="meter"><i style="width:21%"></i></div></div>
+            <div class="tile c-crit"><div class="tt">SRV-ERP01</div><div class="val">94<small>% CPU</small></div><div class="meter"><i style="width:94%"></i></div></div>
+            <div class="tile c-good"><div class="tt">SRV-DWH01</div><div class="val">47<small>% CPU</small></div><div class="meter"><i style="width:47%"></i></div></div>
+            <div class="tile c-good"><div class="tt">PG-WEB02</div><div class="val">12<small>% CPU</small></div><div class="meter"><i style="width:12%"></i></div></div>
+            <div class="tile c-fatal"><div class="tt">SRV-HR01</div><div class="val" style="font-size:12px;font-weight:600">unreachable</div><div class="meter"><i style="width:0"></i></div></div>
+            <div class="tile c-good"><div class="tt">SRV-BI01</div><div class="val">63<small>% CPU</small></div><div class="meter"><i style="width:63%"></i></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">What is DBHealth</div>
+      <h2>A database monitor that lives with you, not in someone else's cloud</h2>
+      <p>One installation on a Windows server in your domain. DBHealth polls SQL Server, PostgreSQL and Windows hosts on its own, keeps the history in your SQL Server and shows it in a web portal.</p>
+    </div>
+    <div class="about">
+      <div class="card reveal">
+        <span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 5.8v5.7c0 4.6 3.1 8.3 7.5 9.7 4.4-1.4 7.5-5.1 7.5-9.7V5.8z"/><path d="m8.8 12 2.3 2.3 4.3-4.6"/></svg></span>
+        <h3>Your server, your data</h3>
+        <p>Telemetry, query text and server names stay in your database. DBHealth sends nothing to the developer: no statistics and no usage telemetry.</p>
+      </div>
+      <div class="card reveal">
+        <span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-6 4 3 6-8"/></svg></span>
+        <h3>Like Foglight and Spotlight, but free</h3>
+        <p>Fleet heat map, "who loaded the server and how" investigation, heavy queries, waits, blocking and host resources. The tools DBAs know, in one portal.</p>
+      </div>
+      <div class="card reveal">
+        <span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11L10 21.5l8.5-11H12z"/></svg></span>
+        <h3>Installed by a wizard in half an hour</h3>
+        <p>The setup wizard checks the service account, port, certificate and storage access before it changes anything. Upgrading is a single "Update" button.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Features</div>
+      <h2>Everything you need to find the cause, not the symptom</h2>
+      <p>Each picture below is a mock-up of a real DBHealth screen with demo data. The product interface itself is in Russian.</p>
+    </div>
+
+    <!-- Hosts -->
+    <div class="show">
+      <div class="txt">
+        <h3>Hosts: CPU, memory, disks, paging file</h3>
+        <p>Windows metrics are collected over WinRM HTTPS with no agents: CPU and memory as rings, disk usage as cylinders, the paging file, network and disk I/O.</p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg><span><b>"Show…"</b> under the rings lists the processes that used CPU and memory in the selected period.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg><span>Click a disk to see the <b>database files on that drive</b> and what exactly is filling it.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg><span>See which drive holds the <b>paging file</b> and how actively the system writes to it.</span></li>
+        </ul>
+      </div>
+      <figure class="fig reveal">
+        <div class="card">
+          <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3.5" width="18" height="7" rx="2"/><rect x="3" y="13.5" width="18" height="7" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg></span>SRV-DB01.contoso.local<span class="grow"></span><span class="badge">Windows Server 2022</span></div>
+          <div class="bd">
+            <div class="hostviz">
+              <div class="rings">
+                <div class="ringbox">
+                  <div class="ring">
+                    <svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="43" fill="none" stroke="var(--panel2)" stroke-width="10"/><circle cx="52" cy="52" r="43" fill="none" stroke="var(--good)" stroke-width="10" stroke-linecap="round" stroke-dasharray="124.3 270.2" transform="rotate(-90 52 52)"/></svg>
+                    <div class="ring-v"><b>46<small>%</small></b><span>CPU</span></div>
+                  </div>
+                  <span class="link">Show…</span>
+                </div>
+                <div class="ringbox">
+                  <div class="ring">
+                    <svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="43" fill="none" stroke="var(--panel2)" stroke-width="10"/><circle cx="52" cy="52" r="43" fill="none" stroke="var(--warn)" stroke-width="10" stroke-linecap="round" stroke-dasharray="210.7 270.2" transform="rotate(-90 52 52)"/></svg>
+                    <div class="ring-v"><b>78<small>%</small></b><span>memory</span></div>
+                  </div>
+                  <span class="link">Show…</span>
+                </div>
+              </div>
+              <div class="cyls">
+                <div class="cyl">
+                  <div class="cyl-t">C: <span class="badge warn" style="padding:0 6px;font-size:10px">paging</span></div>
+                  <svg width="80" height="84" viewBox="0 0 80 84"><path d="M2 11 V73 A38 9 0 0 0 78 73 V11" fill="var(--panel2)" stroke="var(--line2)"/><path d="M2 33.3 V73 A38 9 0 0 0 78 73 V33.3" fill="var(--good)" fill-opacity=".75"/><ellipse cx="40" cy="33.3" rx="38" ry="9" fill="var(--good)"/><ellipse cx="40" cy="11" rx="38" ry="9" fill="none" stroke="var(--line2)"/></svg>
+                  <div class="cyl-v"><b>64 %</b><span class="muted">80 of 125 GB</span></div>
+                </div>
+                <div class="cyl">
+                  <div class="cyl-t">D: data</div>
+                  <svg width="80" height="84" viewBox="0 0 80 84"><path d="M2 11 V73 A38 9 0 0 0 78 73 V11" fill="var(--panel2)" stroke="var(--line2)"/><path d="M2 18.4 V73 A38 9 0 0 0 78 73 V18.4" fill="var(--warn)" fill-opacity=".75"/><ellipse cx="40" cy="18.4" rx="38" ry="9" fill="var(--warn)"/><ellipse cx="40" cy="11" rx="38" ry="9" fill="none" stroke="var(--line2)"/></svg>
+                  <div class="cyl-v"><b>88 %</b><span class="muted">1.76 of 2 TB</span></div>
+                </div>
+                <div class="cyl">
+                  <div class="cyl-t">E: logs</div>
+                  <svg width="80" height="84" viewBox="0 0 80 84"><path d="M2 11 V73 A38 9 0 0 0 78 73 V11" fill="var(--panel2)" stroke="var(--line2)"/><path d="M2 47.6 V73 A38 9 0 0 0 78 73 V47.6" fill="var(--good)" fill-opacity=".75"/><ellipse cx="40" cy="47.6" rx="38" ry="9" fill="var(--good)"/><ellipse cx="40" cy="11" rx="38" ry="9" fill="none" stroke="var(--line2)"/></svg>
+                  <div class="cyl-v"><b>41 %</b><span class="muted">205 of 500 GB</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="spark-row">
+              <span class="muted">CPU, last 24 h</span>
+              <svg viewBox="0 0 200 36" preserveAspectRatio="none" height="36"><path d="M0,20 L5.1,17.1 L10.3,15.8 L15.4,19.6 L20.5,20.9 L25.6,19.6 L30.8,23.4 L35.9,19.6 L41,16.7 L46.2,13.7 L51.3,14.2 L56.4,10.8 L61.5,11.2 L66.7,14.2 L71.8,11.2 L76.9,12.1 L82.1,9.5 L87.2,10.8 L92.3,7.9 L97.4,11.6 L102.6,9.5 L107.7,9.1 L112.8,11.6 L117.9,11.6 L123.1,12.5 L128.2,16.3 L133.3,12.5 L138.5,16.3 L143.6,16.3 L148.7,14.6 L153.8,12.5 L159,14.2 L164.1,17.1 L169.2,19.6 L174.4,23 L179.5,26.3 L184.6,23.8 L189.7,26.8 L194.9,26.3 L200,23" fill="none" stroke="var(--s1)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+            </div>
+          </div>
+        </div>
+        <figcaption>Host card: CPU and memory rings, disks and the paging file</figcaption>
+      </figure>
+    </div>
+
+    <!-- Queries and waits -->
+    <div class="show rev">
+      <div class="txt">
+        <h3>Heavy queries, waits and blocking</h3>
+        <p>Performance Investigator breaks the load down by wait class, and Query Explorer shows which queries, users and applications created it. Pick any period up to a year back.</p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg><span>Select a spike on the chart and get the <b>top queries for exactly those minutes</b>.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg><span><b>Blocking tree</b>: who holds, who waits and for how long; deadlocks over time.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg><span>Query card: duration history, missing indexes and, if you want, an <b>AI optimizer</b>.</span></li>
+        </ul>
+      </div>
+      <figure class="fig reveal">
+        <div class="card">
+          <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12h4l2.5-6.5 4.5 13 3-8.5 1.5 2h3.5"/></svg></span>Activity by wait class<span class="grow"></span><span class="hint">SRV-ERP01 · average sessions</span></div>
+          <div class="bd" style="padding-bottom:6px">
+            <svg viewBox="0 0 520 172" role="img" aria-label="Active sessions chart: a spike of lock waits">
+              <g stroke="var(--grid)" stroke-dasharray="2 4"><path d="M40 150H508M40 117H508M40 84H508M40 51H508M40 18H508"/></g>
+              <g fill="var(--muted)" font-size="10" font-family="var(--f-body)" text-anchor="end"><text x="34" y="153">0</text><text x="34" y="87">6</text><text x="34" y="21">12</text></g>
+              <rect x="296" y="8" width="104" height="142" rx="3" fill="var(--accent)" fill-opacity=".12" stroke="var(--accent)" stroke-opacity=".55"/>
+              <path d="M40,117 L59.5,114.8 L79,111.5 L98.5,115.9 L118,112.6 L137.5,108.2 L157,106 L176.5,110.4 L196,107.1 L215.5,103.8 L235,104.9 L254.5,108.2 L274,106 L293.5,101.6 L313,99.4 L332.5,97.2 L352,95 L371.5,92.8 L391,96.1 L410.5,101.6 L430,104.9 L449.5,107.1 L469,109.3 L488.5,111.5 L508,112.6 L508,150 L40,150 Z" fill="var(--s1)" fill-opacity=".85"/>
+              <path d="M40,103.8 L59.5,102.7 L79,97.2 L98.5,100.5 L118,99.4 L137.5,91.7 L157,88.4 L176.5,95 L196,92.8 L215.5,87.3 L235,86.2 L254.5,90.6 L274,90.6 L293.5,85.1 L313,79.6 L332.5,74.1 L352,68.6 L371.5,68.6 L391,74.1 L410.5,82.9 L430,88.4 L449.5,91.7 L469,95 L488.5,98.3 L508,99.4 L508,112.6 L488.5,111.5 L469,109.3 L449.5,107.1 L430,104.9 L410.5,101.6 L391,96.1 L371.5,92.8 L352,95 L332.5,97.2 L313,99.4 L293.5,101.6 L274,106 L254.5,108.2 L235,104.9 L215.5,103.8 L196,107.1 L176.5,110.4 L157,106 L137.5,108.2 L118,112.6 L98.5,115.9 L79,111.5 L59.5,114.8 L40,117 Z" fill="var(--s3)" fill-opacity=".85"/>
+              <path d="M40,101.6 L59.5,101.6 L79,95 L98.5,97.2 L118,97.2 L137.5,89.5 L157,85.1 L176.5,92.8 L196,90.6 L215.5,84 L235,81.8 L254.5,87.3 L274,85.1 L293.5,71.9 L313,42.2 L332.5,20.2 L352,18 L371.5,26.8 L391,56.5 L410.5,76.3 L430,85.1 L449.5,89.5 L469,92.8 L488.5,96.1 L508,98.3 L508,99.4 L488.5,98.3 L469,95 L449.5,91.7 L430,88.4 L410.5,82.9 L391,74.1 L371.5,68.6 L352,68.6 L332.5,74.1 L313,79.6 L293.5,85.1 L274,90.6 L254.5,90.6 L235,86.2 L215.5,87.3 L196,92.8 L176.5,95 L157,88.4 L137.5,91.7 L118,99.4 L98.5,100.5 L79,97.2 L59.5,102.7 L40,103.8 Z" fill="var(--s8)" fill-opacity=".9"/>
+              <path d="M40,95 L59.5,96.1 L79,88.4 L98.5,89.5 L118,90.6 L137.5,82.9 L157,76.3 L176.5,85.1 L196,84 L215.5,76.3 L235,73 L254.5,79.6 L274,78.5 L293.5,64.2 L313,33.4 L332.5,10.3 L352,9.2 L371.5,18 L391,48.8 L410.5,68.6 L430,78.5 L449.5,82.9 L469,86.2 L488.5,90.6 L508,92.8 L508,98.3 L488.5,96.1 L469,92.8 L449.5,89.5 L430,85.1 L410.5,76.3 L391,56.5 L371.5,26.8 L352,18 L332.5,20.2 L313,42.2 L293.5,71.9 L274,85.1 L254.5,87.3 L235,81.8 L215.5,84 L196,90.6 L176.5,92.8 L157,85.1 L137.5,89.5 L118,97.2 L98.5,97.2 L79,95 L59.5,101.6 L40,101.6 Z" fill="var(--s7)" fill-opacity=".8"/>
+              <path d="M40 150H508" stroke="var(--axis)"/>
+              <g fill="var(--muted)" font-size="10" font-family="var(--f-body)" text-anchor="middle"><text x="40" y="166">09:00</text><text x="157" y="166">10:00</text><text x="274" y="166">11:00</text><text x="391" y="166">12:00</text><text x="508" y="166">13:00</text></g>
+            </svg>
+            <div class="legend"><span><i style="background:var(--s1)"></i>CPU</span><span><i style="background:var(--s3)"></i>I/O</span><span><i style="background:var(--s8)"></i>Locks</span><span><i style="background:var(--s7)"></i>Other</span><span class="hint" style="margin-left:auto">selected 11:10-12:00</span></div>
+          </div>
+          <div class="tw" style="border-top:1px solid var(--line)">
+            <table class="mtbl fixed">
+              <colgroup><col><col style="width:84px"><col style="width:78px"><col style="width:70px"><col style="width:17%"></colgroup>
+              <thead><tr><th>Query</th><th>Database</th><th class="n">Wait</th><th class="n">Calls</th><th>Share</th></tr></thead>
+              <tbody>
+                <tr class="hl"><td><span class="sql">UPDATE dbo.Orders SET Status = @p1 WHERE OrderId = @p2</span><span class="sub">Lock (LCK_M_U)</span></td><td>Sales</td><td class="n">41 min</td><td class="n">18,204</td><td><span class="bar"><i style="width:62%;background:var(--s8)"></i></span></td></tr>
+                <tr><td><span class="sql">SELECT c.Name, SUM(i.Amount) FROM dbo.Invoices i JOIN …</span><span class="sub">CPU</span></td><td>Billing</td><td class="n">12 min</td><td class="n">96</td><td><span class="bar"><i style="width:19%;background:var(--s1)"></i></span></td></tr>
+                <tr><td><span class="sql">EXEC dbo.usp_RebuildStock @WarehouseId</span><span class="sub">PAGEIOLATCH_SH</span></td><td>Warehouse</td><td class="n">7 min</td><td class="n">4</td><td><span class="bar"><i style="width:11%;background:var(--s3)"></i></span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <figcaption>A lock spike at 11:30 and the query that caused it (demo data)</figcaption>
+      </figure>
+    </div>
+
+    <!-- Database growth -->
+    <div class="show">
+      <div class="txt">
+        <h3>Database growth over a year</h3>
+        <p>Every day DBHealth records the file sizes of all databases and keeps 365 days of history. You can see which database grows fastest, which drives it sits on and who was loading it.</p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg><span><b>Growth per database</b> for the period: you see at once who is eating the disk.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg><span>History of every file, per-file I/O, and <b>tempdb</b>: who was using it.</span></li>
+        </ul>
+      </div>
+      <figure class="fig reveal">
+        <div class="card">
+          <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V5.5"/><path d="M4 12v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V12"/></svg></span>Growing databases, GB<span class="grow"></span><span class="hint">last 12 months</span></div>
+          <div class="bd">
+            <svg viewBox="0 0 520 180" role="img" aria-label="Growth chart of three databases over a year">
+              <g stroke="var(--grid)" stroke-dasharray="2 4"><path d="M44 112H508M44 64H508M44 16H508"/></g>
+              <path d="M44 160H508" stroke="var(--axis)"/>
+              <g fill="var(--muted)" font-size="10" font-family="var(--f-body)" text-anchor="end"><text x="38" y="163">0</text><text x="38" y="115">300</text><text x="38" y="67">600</text><text x="38" y="19">900</text></g>
+              <path d="M44,140.8 L82.7,139.5 L121.3,137.8 L160,135.8 L198.7,133.1 L237.3,129.6 L276,125.8 L314.7,121.8 L353.3,117.1 L392,111.8 L430.7,105.9 L469.3,99.4 L508,92.6 L508,160 L44,160 Z" fill="var(--s2)" fill-opacity=".10"/>
+              <path d="M44,76.8 L82.7,75.5 L121.3,74.2 L160,73.4 L198.7,72.2 L237.3,71 L276,70.4 L314.7,69.4 L353.3,68.6 L392,67.4 L430.7,66.2 L469.3,65.6 L508,64.3" fill="none" stroke="var(--s7)" stroke-width="2"/>
+              <path d="M44,110.4 L82.7,108.5 L121.3,106.4 L160,104.2 L198.7,102.1 L237.3,99.5 L276,97.4 L314.7,95.2 L353.3,92.2 L392,89.4 L430.7,86.6 L469.3,83.8 L508,80.8" fill="none" stroke="var(--s1)" stroke-width="2"/>
+              <path d="M44,140.8 L82.7,139.5 L121.3,137.8 L160,135.8 L198.7,133.1 L237.3,129.6 L276,125.8 L314.7,121.8 L353.3,117.1 L392,111.8 L430.7,105.9 L469.3,99.4 L508,92.6" fill="none" stroke="var(--s2)" stroke-width="2.4"/>
+              <circle cx="508" cy="92.6" r="4" fill="var(--s2)" stroke="var(--panel)" stroke-width="2"/>
+              <g fill="var(--muted)" font-size="10" font-family="var(--f-body)" text-anchor="middle"><text x="44" y="176">Dec</text><text x="160" y="176">Mar</text><text x="276" y="176">Jun</text><text x="392" y="176">Sep</text><text x="508" y="176">Dec</text></g>
+            </svg>
+            <div class="legend"><span><i style="background:var(--s2)"></i>Billing · +301 GB (×3.5)</span><span><i style="background:var(--s1)"></i>Sales · +185 GB</span><span><i style="background:var(--s7)"></i>Archive · +78 GB</span></div>
+          </div>
+        </div>
+        <figcaption>Billing grew 3.5 times in a year, time to plan disk space</figcaption>
+      </figure>
+    </div>
+
+    <!-- Alerts and backups -->
+    <div class="show rev">
+      <div class="txt">
+        <h3>Alerts and backups</h3>
+        <p>Ready-made rule templates for SQL Server and PostgreSQL: unavailability, CPU, disk space, blocking, agent jobs, replication, missed backups. Adjust the templates to your needs and exclude noisy objects with one button.</p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg><span>Four levels: <b>warning, critical, unreachable</b> and normal. The colors stay distinct for color-blind users.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg><span><b>Exclusions</b>: a test database, a temporary disk or an unneeded job won't make noise.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg><span>Backups from <b>msdb</b>: when the last full, differential and log backups ran.</span></li>
+        </ul>
+      </div>
+      <figure class="fig reveal">
+        <div class="card" style="margin-bottom:12px">
+          <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span>Alerts<span class="grow"></span><span class="hint">active · 4</span></div>
+          <div class="tw">
+            <table class="mtbl">
+              <tbody>
+                <tr><td><span class="sev c-fatal"><i></i>Unreachable</span></td><td>SRV-HR01</td><td>Cannot connect to the instance</td><td class="n muted">4 min</td></tr>
+                <tr class="r-crit"><td><span class="sev c-crit"><i></i>Critical</span></td><td>SRV-ERP01</td><td>CPU above 90 % for 15 min</td><td class="n muted">22 min</td></tr>
+                <tr class="r-warn"><td><span class="sev c-warn"><i></i>Warning</span></td><td>SRV-DB01</td><td>Drive D: is 88 % full</td><td class="n muted">3 h</td></tr>
+                <tr class="r-warn"><td><span class="sev c-warn"><i></i>Warning</span></td><td>PG-APP01</td><td>Replica lag 45 s</td><td class="n muted">6 min</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Backups<span class="grow"></span><span class="hint">SRV-DB01</span></div>
+          <div class="tw">
+            <table class="mtbl">
+              <thead><tr><th>Database</th><th>Full</th><th>Differential</th><th>Log</th><th></th></tr></thead>
+              <tbody>
+                <tr><td>Sales</td><td>today 01:00</td><td class="muted">none</td><td>5 min ago</td><td><span class="badge ok">OK</span></td></tr>
+                <tr><td>Billing</td><td>Sun 02:00</td><td>today 02:00</td><td>12 min ago</td><td><span class="badge ok">OK</span></td></tr>
+                <tr class="r-warn"><td>Warehouse</td><td>9 days ago</td><td class="muted">none</td><td class="muted">none</td><td><span class="badge warn">no backup</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <figcaption>Alerts of different severity and a backup summary (demo data)</figcaption>
+      </figure>
+    </div>
+
+    <!-- All features -->
+    <div class="feat-grid">
+      <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="5" height="5" rx="1.2"/><rect x="9.5" y="3" width="5" height="5" rx="1.2" opacity=".55"/><rect x="16" y="3" width="5" height="5" rx="1.2"/><rect x="3" y="9.5" width="5" height="5" rx="1.2" opacity=".55"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2"/><rect x="16" y="9.5" width="5" height="5" rx="1.2" opacity=".55"/><rect x="3" y="16" width="5" height="5" rx="1.2"/><rect x="9.5" y="16" width="5" height="5" rx="1.2" opacity=".55"/><rect x="16" y="16" width="5" height="5" rx="1.2"/></svg></span><div><b>Fleet overview</b><span>Server heat map, grouping by cluster, one click to drill down.</span></div></div>
+      <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2.5"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg></span><div><b>Live views</b><span>Sessions, blocking, memory, plan cache, tempdb, agent jobs, SQL Server logs.</span></div></div>
+      <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><div><b>Query Insights and Explorer</b><span>Query Store and pg_stat_statements: top queries, history, breakdowns by user and application.</span></div></div>
+      <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-6 4 3 6-8"/></svg></span><div><b>Performance Investigator</b><span>Load tree: databases, users, applications, machines, waits.</span></div></div>
+      <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="5" rx="1.5"/><rect x="2.5" y="16.5" width="6" height="5" rx="1.5"/><rect x="15.5" y="16.5" width="6" height="5" rx="1.5"/><path d="M12 7.5v4M5.5 16.5v-2.5h13v2.5"/></svg></span><div><b>Always On and clusters</b><span>Availability groups; an FCI is added by its network name and follows failover on its own.</span></div></div>
+      <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><div><b>PostgreSQL</b><span>Tables and vacuum, dead tuples, replication, WAL, temp files, pg_locks.</span></div></div>
+      <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg></span><div><b>Windows hosts</b><span>CPU, memory, disks, paging, network and processes over WinRM HTTPS, no agents.</span></div></div>
+      <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg></span><div><b>Security</b><span>Kerberos with NTLM fallback, Administrator and Reader roles, an audit log, no stored passwords.</span></div></div>
+      <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0z"/><path d="M12 17v4"/></svg></span><div><b>REST API</b><span><code>/api/v1</code> with API keys: data for your own scripts, bots and other systems.</span></div></div>
+      <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11L10 21.5l8.5-11H12z"/></svg></span><div><b>AI optimizer</b><span>Optional advice on a query from an AI service you choose. Off until an administrator turns it on.</span></div></div>
+      <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6.5" y="5" width="3.5" height="14" rx="1"/><rect x="14" y="5" width="3.5" height="14" rx="1"/></svg></span><div><b>Tray icon</b><span>Service status, DBHealth's own load, and pausing collection during maintenance.</span></div></div>
+      <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg></span><div><b>Light and dark themes</b><span>Plus a per-user time zone, handy when servers are in different regions.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= USE CASES ================= -->
+<section id="scenarios" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Use cases</div>
+      <h2>Who needs it and why</h2>
+      <p>DBHealth helps wherever you have more than a couple of database servers and want to answer "why is it slow" with facts instead of guesses.</p>
+    </div>
+    <div class="roles">
+      <span class="badge acc">DBAs</span><span class="badge acc">On-call and NOC</span><span class="badge acc">Developers</span><span class="badge acc">Windows admins</span><span class="badge acc">DevOps and SRE</span><span class="badge acc">IT managers</span>
+    </div>
+    <div class="scen">
+      <article class="card reveal">
+        <div class="who"><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span><div><b>On-call DBA</b><small>a call at night</small></div></div>
+        <p class="q">"Everything is slow, do something"</p>
+        <ol><li>The overview shows a red SRV-ERP01 tile.</li><li>Instance, then Blocking: the tree shows the head session.</li><li>You see the user, the application and the query holding the lock.</li></ol>
+        <div class="res"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg>The cause is found in minutes, not by morning.</div>
+      </article>
+      <article class="card reveal">
+        <div class="who"><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><div><b>Developer</b><small>after a release</small></div></div>
+        <p class="q">"Which query got slower?"</p>
+        <ol><li>Query Explorer: the periods before and after the release.</li><li>Sort by CPU or duration, and the new leader is on top.</li><li>Query card: history, plan, missing indexes.</li></ol>
+        <div class="res"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg>The regression is visible without access to production.</div>
+      </article>
+      <article class="card reveal">
+        <div class="who"><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg></span><div><b>Windows admin</b><small>host resources</small></div></div>
+        <p class="q">"What ate the memory and the disk?"</p>
+        <ol><li>Hosts: CPU and memory rings, "Show…" lists the top processes for the period.</li><li>Click a full disk to see which database files are on it.</li><li>Paging file: which drive it is on and how often the system uses it.</li></ol>
+        <div class="res"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg>Clear what to buy: memory, disk or nothing.</div>
+      </article>
+      <article class="card reveal">
+        <div class="who"><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><div><b>Capacity planning</b><small>once a quarter</small></div></div>
+        <p class="q">"When will we run out of space?"</p>
+        <ol><li>Database growth over a year: which databases grow fastest.</li><li>History of the files and the drives they live on.</li><li>Numbers for the purchase request come from a chart, not a guess.</li></ol>
+        <div class="res"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg>The disk is ordered before it runs out.</div>
+      </article>
+      <article class="card reveal">
+        <div class="who"><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Data owner</b><small>morning check</small></div></div>
+        <p class="q">"Did all the backups run?"</p>
+        <ol><li>Backups for every instance, from msdb.</li><li>Agent jobs: the last result, with failures on top.</li><li>An alert when a backup is older than the set limit.</li></ol>
+        <div class="res"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg>A missed backup shows up before you need it.</div>
+      </article>
+      <article class="card reveal">
+        <div class="who"><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0z"/><path d="M12 17v4"/></svg></span><div><b>DevOps and NOC</b><small>your own tools</small></div></div>
+        <p class="q">"I want this data in my bot"</p>
+        <ol><li>Create an API key in Administration.</li><li>Call <code>/api/v1</code>: alerts, metrics, inventory.</li><li>Build your own dashboards, chat alerts and reports.</li></ol>
+        <div class="res"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg>DBHealth fits into what you already have.</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section id="how" class="arch">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">How it works</div>
+      <h2>Two services, one database, no agents</h2>
+      <p>The collector polls servers over the network and writes history to the storage SQL Server, and the portal shows it in a browser. Nothing is installed on the monitored servers.</p>
+    </div>
+    <figure class="fig card reveal">
+      <svg viewBox="0 0 1100 430" role="img" aria-label="Diagram: the DBHealth collector polls SQL Server, PostgreSQL and Windows hosts and writes to the storage SQL Server; the portal reads the storage and serves pages to users over HTTPS">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker>
+          <marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
+        </defs>
+        <g font-family="var(--f-body)">
+          <text x="20" y="28" fill="var(--muted)" font-size="13" font-weight="600">MONITORED SERVERS</text>
+          <g>
+            <rect x="20" y="44" width="250" height="78" rx="12" fill="var(--panel2)" stroke="var(--line2)"/>
+            <g transform="translate(36 62) scale(1.6)"><path d="M4 6v12c0 1.9 3.6 3.4 8 3.4s8-1.5 8-3.4V6" fill="#b3201e"/><ellipse cx="12" cy="6" rx="8" ry="3.2" fill="#e5483f"/><path d="M7.2 17.6c2.4-2.6 5.4.9 9.6-2.2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></g>
+            <text x="84" y="76" fill="var(--fg)" font-size="15" font-weight="650">SQL Server</text>
+            <text x="84" y="97" fill="var(--muted)" font-size="12.5">SRV-DB01, SRV-ERP01 …</text>
+          </g>
+          <g>
+            <rect x="20" y="140" width="250" height="78" rx="12" fill="var(--panel2)" stroke="var(--line2)"/>
+            <g transform="translate(36 158) scale(1.6)"><circle cx="14.2" cy="9.8" r="6.6" fill="#336791" stroke="#fff" stroke-width="1.1"/><path d="M8.6 3.9c-3 0-5.1 2.6-5.1 6.1 0 3.6 2.3 6.4 5.1 6.4 1.7 0 2.7-1.4 2.7-3.2V7.4c0-2-1.1-3.5-2.7-3.5z" fill="#336791" stroke="#fff" stroke-width="1.1"/><circle cx="16.6" cy="8.2" r="1.05" fill="#fff"/></g>
+            <text x="84" y="172" fill="var(--fg)" font-size="15" font-weight="650">PostgreSQL</text>
+            <text x="84" y="193" fill="var(--muted)" font-size="12.5">PG-APP01, PG-WEB02 …</text>
+          </g>
+          <g>
+            <rect x="20" y="236" width="250" height="78" rx="12" fill="var(--panel2)" stroke="var(--line2)"/>
+            <g transform="translate(38 255) scale(1.5)"><path d="M3 5.4 10.6 4.3v7.1H3z" fill="#00a4ef"/><path d="M11.8 4.1 21 2.8v8.6h-9.2z" fill="#00a4ef"/><path d="M3 12.6h7.6v7.1L3 18.6z" fill="#0078d4"/><path d="M11.8 12.6H21v8.6l-9.2-1.3z" fill="#0078d4"/></g>
+            <text x="84" y="268" fill="var(--fg)" font-size="15" font-weight="650">Windows hosts</text>
+            <text x="84" y="289" fill="var(--muted)" font-size="12.5">CPU, memory, disks, processes</text>
+          </g>
+
+          <path d="M276 83 C350 83 350 148 438 148" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-start="url(#ah)"/>
+          <path d="M276 179 C350 179 350 166 438 166" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-start="url(#ah)"/>
+          <path d="M276 275 C350 275 350 184 438 184" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="6 5" marker-start="url(#ah)"/>
+          <g font-size="11.5" fill="var(--fg2)" text-anchor="middle">
+            <text x="346" y="70">DMV, Query Store, msdb</text>
+            <text x="320" y="196">pg_stat_*</text>
+            <text x="346" y="300">WinRM HTTPS :5986</text>
+          </g>
+
+          <rect x="420" y="44" width="320" height="270" rx="16" fill="color-mix(in srgb, var(--accent) 6%, var(--panel))" stroke="color-mix(in srgb, var(--accent) 45%, var(--line2))" stroke-width="1.5"/>
+          <image href="../assets/img/logo.svg" x="440" y="60" width="30" height="30"/>
+          <text x="480" y="81" fill="var(--fg)" font-size="16" font-weight="700">DBHealth server</text>
+          <text x="440" y="108" fill="var(--muted)" font-size="12.5">Windows Server in a domain · .NET bundled</text>
+          <rect x="440" y="124" width="280" height="76" rx="12" fill="var(--panel)" stroke="var(--line2)"/>
+          <text x="458" y="152" fill="var(--fg)" font-size="14.5" font-weight="650">DBHealth.Collector</text>
+          <text x="458" y="174" fill="var(--fg2)" font-size="12.5">collector service: polls servers</text>
+          <text x="458" y="191" fill="var(--fg2)" font-size="12.5">and writes telemetry to storage</text>
+          <rect x="440" y="216" width="280" height="80" rx="12" fill="var(--panel)" stroke="var(--line2)"/>
+          <text x="458" y="244" fill="var(--fg)" font-size="14.5" font-weight="650">DBHealth.Api</text>
+          <text x="458" y="266" fill="var(--fg2)" font-size="12.5">portal, REST API /api/v1, alerts;</text>
+          <text x="458" y="283" fill="var(--fg2)" font-size="12.5">HTTPS, Kerberos / NTLM, roles</text>
+
+          <g transform="translate(487 336)">
+            <path d="M0 14 V64 A93 14 0 0 0 186 64 V14" fill="var(--panel2)" stroke="var(--line2)"/>
+            <ellipse cx="93" cy="14" rx="93" ry="14" fill="var(--panel)" stroke="var(--line2)"/>
+            <text x="93" y="48" text-anchor="middle" fill="var(--fg)" font-size="14" font-weight="650">Storage SQL Server</text>
+            <text x="93" y="66" text-anchor="middle" fill="var(--muted)" font-size="11.5">up to 365 days of history</text>
+          </g>
+          <path d="M440 186 C428 186 429 200 429 240 V300 C429 330 450 345 500 348" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ah)"/>
+          <path d="M640 336 V296" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#ahm)"/>
+          <text x="512" y="328" fill="var(--fg2)" font-size="11.5">write</text>
+          <text x="648" y="326" fill="var(--fg2)" font-size="11.5">read</text>
+
+          <text x="830" y="28" fill="var(--muted)" font-size="13" font-weight="600">WHO LOOKS</text>
+          <rect x="830" y="44" width="250" height="110" rx="12" fill="var(--panel2)" stroke="var(--line2)"/>
+          <g transform="translate(848 64) scale(1.3)" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.2-3.8 4.2-5.5 8-5.5s6.8 1.7 8 5.5"/></g>
+          <text x="888" y="82" fill="var(--fg)" font-size="15" font-weight="650">Users</text>
+          <text x="848" y="112" fill="var(--fg2)" font-size="12.5">browser, domain sign-in,</text>
+          <text x="848" y="130" fill="var(--fg2)" font-size="12.5">Administrator or Reader role</text>
+          <rect x="830" y="172" width="250" height="96" rx="12" fill="var(--panel2)" stroke="var(--line2)"/>
+          <g transform="translate(848 190) scale(1.3)" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0z"/><path d="M12 17v4"/></g>
+          <text x="888" y="208" fill="var(--fg)" font-size="15" font-weight="650">Your systems</text>
+          <text x="848" y="238" fill="var(--fg2)" font-size="12.5">scripts, bots, reports</text>
+          <text x="848" y="256" fill="var(--fg2)" font-size="12.5">REST API with an X-Api-Key</text>
+          <path d="M720 240 C775 240 775 99 824 99" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ah)"/>
+          <path d="M720 256 C780 256 780 220 824 220" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ah)"/>
+          <text x="782" y="160" fill="var(--fg2)" font-size="11.5" text-anchor="middle">HTTPS</text>
+        </g>
+      </svg>
+    </figure>
+    <div class="notes3">
+      <div class="reveal"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 5.8v5.7c0 4.6 3.1 8.3 7.5 9.7 4.4-1.4 7.5-5.1 7.5-9.7V5.8z"/><path d="m8.8 12 2.3 2.3 4.3-4.6"/></svg>Least privilege</b>SQL Server needs read-only state access (VIEW SERVER STATE and a few more), PostgreSQL needs the pg_monitor role, hosts don't need admin rights. Permissions can be granted from the portal.</div>
+      <div class="reveal"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg>No passwords in files</b>The services run under a domain account or gMSA. An admin password used to grant permissions is used once and never stored.</div>
+      <div class="reveal"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11L10 21.5l8.5-11H12z"/></svg>Gentle on servers</b>The tray icon shows how much SQL Server CPU DBHealth itself uses. Collection can be paused during maintenance.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INSTALL ================= -->
+<section id="install" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Install</div>
+      <h2>Requirements and quick start</h2>
+      <p>DBHealth is built for an Active Directory domain. Everything it needs is inside the package, so you don't install .NET on the server.</p>
+    </div>
+    <div class="inst">
+      <div class="card">
+        <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span>What you need</div>
+        <div class="bd">
+          <ul class="req">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3.5" width="18" height="7" rx="2"/><rect x="3" y="13.5" width="18" height="7" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg><div><b>Windows Server x64 in a domain</b>A server for the two DBHealth services and the portal.</div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V5.5"/><path d="M4 12v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V12"/></svg><div><b>SQL Server for storage</b>With SQL Server Agent (it runs the partition maintenance job). The wizard creates the database. In "Kerberos only" mode the storage must be on another server.</div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.2-3.8 4.2-5.5 8-5.5s6.8 1.7 8 5.5"/></svg><div><b>Service account</b>A domain account or gMSA (<code>DOMAIN\name$</code>). The password is entered only in the wizard window.</div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg><div><b>HTTPS certificate for the portal</b>From your domain CA, a PFX file or self-signed for testing. You pick it in the wizard.</div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 5.8v5.7c0 4.6 3.1 8.3 7.5 9.7 4.4-1.4 7.5-5.1 7.5-9.7V5.8z"/><path d="m8.8 12 2.3 2.3 4.3-4.6"/></svg><div><b>Permissions on monitored servers</b>SQL Server: VIEW SERVER STATE, VIEW ANY DEFINITION, CONNECT ANY DATABASE, read on msdb. PostgreSQL: pg_monitor. Can be granted from the portal.</div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><div><b>For OS metrics (optional)</b>WinRM HTTPS on port 5986 with a domain CA certificate; the monitoring account in Remote Management Users and Performance Monitor Users.</div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11L10 21.5l8.5-11H12z"/></svg></span>Five steps</div>
+        <div class="bd">
+          <ol class="steps">
+            <li><b>Download and unpack</b>Put <span class="mono" data-dl-file>DBHealth-0.2.0.zip</span> on the server that will run DBHealth.</li>
+            <li><b>Run DBHealth.Setup.exe</b>The wizard walks through Start, Storage, Service account, Web portal, Administrators and Install. "Next" validates your input; nothing changes on the server until the last step.</li>
+            <li><b>Open the portal and add servers</b>"Add instance" for SQL Server or PostgreSQL. A failover cluster is added by its network name. Missing permissions? The "Grant access…" button is right there.</li>
+            <li><b>Turn on host metrics</b>The package has a <code>winrm</code> folder with check and setup scripts. Review the plan first:
+              <div class="code">.\Test-WinRmHttps.ps1 -Account DOMAIN\svc_dbhealth
+.\Enable-WinRmHttps.ps1 -AllowFrom &lt;DBHealth server IP&gt; -Account DOMAIN\svc_dbhealth -WhatIf</div>
+              If the host also runs IIS or SSRS, the collector switches to the port SPN <code>HTTP/host:5986</code> by itself.</li>
+            <li><b>Upgrade with one button</b>Run Setup from the new package. It finds the installation, offers "Update" with your previous settings and upgrades the storage schema automatically.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DOWNLOAD ================= -->
+<section id="download">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Download</div>
+      <h2>Free. No sign-up, no license keys</h2>
+      <p>One edition for everyone: no trials, no server limits, no paid tiers.</p>
+    </div>
+    <div class="dl">
+      <div class="card dl-main">
+        <div class="dl-file">
+          <span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></span>
+          <div><b>DBHealth <span data-dl-version>0.2.0</span></b><span class="mono muted" data-dl-file>DBHealth-0.2.0.zip</span></div>
+        </div>
+        <div class="dl-meta"><span data-dl-size>≈ 185 MB</span><span>Windows Server x64</span><span>SQL Server · PostgreSQL</span><span>UI in Russian</span><span data-dl-date></span></div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <a class="btn pri lg" data-dl-btn data-dl-direct href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download</a>
+          <a class="btn lg" data-dl-notes href="#" target="_blank" rel="noopener noreferrer">What's new</a>
+        </div>
+        <div class="dl-note" data-dl-pending><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/></svg><span>The download link will appear here once the release is published.</span></div>
+        <div class="dl-hash" data-dl-hash></div>
+      </div>
+      <div class="card dl-side">
+        <h3>Before you install</h3>
+        <p>DBHealth is provided <b>"as is"</b>, with no warranty and no technical support. Try it on a test server first.</p>
+        <p>Check the checksum: <code>Get-FileHash .\DBHealth-0.2.0.zip</code> in PowerShell should print the same SHA-256 value.</p>
+        <p>Terms of use are in the <a href="terms.html">license</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SUPPORT US ================= -->
+<section id="donate" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Support the project</div>
+      <h2>If DBHealth saved you a night, buy the author a coffee</h2>
+      <p>The program is free and will stay free. A donation is voluntary, creates no obligation and does not entitle you to support. It's simply a "thank you".</p>
+    </div>
+    <div class="don" data-donate></div>
+    <div class="card crypto" data-crypto hidden>
+      <div class="qr" data-crypto-qr></div>
+      <div class="crypto-body">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5 5.5 12.3 12 16l6.5-3.7z"/><path d="M5.5 13.8 12 21.5l6.5-7.7L12 17.5z"/></svg>Cryptocurrency</h3>
+        <dl class="crypto-meta">
+          <div><dt>Network</dt><dd data-crypto-network></dd></div>
+          <div><dt>Coins</dt><dd data-crypto-coins></dd></div>
+        </dl>
+        <div class="addr"><code data-crypto-addr></code><button class="btn sm" type="button" data-crypto-copy>Copy</button></div>
+        <p class="crypto-warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2h.01"/></svg><span>Blockchain transfers can't be reversed. This address works on EVM networks only: don't send to it over Tron (TRC-20), Bitcoin, Solana, TON or other networks, such transfers will be lost. After pasting, check the first and last characters of the address, they are shown in bold.</span></p>
+      </div>
+    </div>
+    <p class="fhint" data-donate-pending style="margin-top:12px">Donation platforms are being set up, links will appear here.</p>
+    <div class="don-why">
+      <div><b>Time to develop</b>New checks and support for new SQL Server and PostgreSQL versions.</div>
+      <div><b>Test labs</b>Clusters, replicas and different database versions where everything is tested before a release.</div>
+      <div><b>Motivation</b>It shows that people need the program, so it's worth carrying on.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEEDBACK ================= -->
+<section id="feedback">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Feedback</div>
+      <h2>Found a bug or have an idea?</h2>
+      <p>Write to us and every message will be read. This is not a support desk, though: a reply is not guaranteed, and fixes ship in future versions.</p>
+    </div>
+    <div class="fb">
+      <form id="fb-form" class="card" novalidate>
+        <div class="fld">
+          <span class="lbl" id="cat-l">What is it about</span>
+          <div class="cats" role="radiogroup" aria-labelledby="cat-l">
+            <label><input type="radio" name="category" value="bug"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2h.01"/></svg>Bug</label>
+            <label><input type="radio" name="category" value="idea" checked><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11L10 21.5l8.5-11H12z"/></svg>Idea</label>
+            <label><input type="radio" name="category" value="question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/></svg>Question</label>
+            <label><input type="radio" name="category" value="praise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg>Praise</label>
+          </div>
+        </div>
+        <div class="fld">
+          <label for="fb-text">Message</label>
+          <textarea class="inp" id="fb-text" name="message" required minlength="10" maxlength="5000" placeholder="What happened, what you expected to see, which portal page…"></textarea>
+          <span class="fhint">Please don't paste your server names, query text or other internal company data. Describe the problem in your own words.</span>
+        </div>
+        <div class="row2">
+          <div class="fld">
+            <label for="fb-version">DBHealth version <span class="opt-l">(optional)</span></label>
+            <input class="inp" id="fb-version" name="version" maxlength="40" placeholder="0.2.0">
+          </div>
+          <div class="fld">
+            <label for="fb-email">Email for a reply <span class="opt-l">(optional)</span></label>
+            <input class="inp" id="fb-email" name="email" type="email" maxlength="200" autocomplete="email" placeholder="you can leave this empty">
+          </div>
+        </div>
+        <label class="hp" aria-hidden="true">Leave this field empty <input type="text" name="botcheck" tabindex="-1" autocomplete="off"></label>
+        <div class="fb-foot">
+          <button class="btn pri" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg> Send</button>
+          <span class="fhint">Only add your email if you'd like a reply.</span>
+        </div>
+        <div class="fb-msg" id="fb-msg" role="status" aria-live="polite"></div>
+      </form>
+      <div class="fb-side">
+        <div class="card warnc"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2h.01"/></svg>No support</b>Neither paid nor free. Messages help decide what to fix and add next, but we don't promise to reply or to help with a specific installation.</div>
+        <div class="card"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 5.8v5.7c0 4.6 3.1 8.3 7.5 9.7 4.4-1.4 7.5-5.1 7.5-9.7V5.8z"/><path d="m8.8 12 2.3 2.3 4.3-4.6"/></svg>Privacy</b>This site sets no cookies and uses no trackers. Only the author receives your message; your email is used only to reply and is never shared. Details are in the <a href="terms.html#privacy">policy</a>.</div>
+        <div class="card" hidden><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>In public</b>Have a GitHub account? You can post openly so others can see it and add theirs: <span data-gh-links></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">FAQ</div>
+      <h2>The short version</h2>
+    </div>
+    <div class="faq">
+      <details class="imp" open>
+        <summary>Is there technical support?</summary>
+        <div class="a"><p><b>No.</b> There is no paid support and no free support either. DBHealth is provided "as is", without warranty. Feedback is welcome and helps the program grow, but a reply is not guaranteed.</p></div>
+      </details>
+      <details>
+        <summary>Is it really free? What's the catch?</summary>
+        <div class="a"><p>It's free, with no server limits and no paid editions. The project runs on voluntary donations, which unlock nothing and oblige you to nothing.</p></div>
+      </details>
+      <details>
+        <summary>Is the interface available in English?</summary>
+        <div class="a"><p>Not yet: the portal and the setup wizard are in Russian. Charts, tables and metric names are easy to follow, but keep this in mind before rolling it out to a team.</p></div>
+      </details>
+      <details>
+        <summary>Where does the monitoring data go?</summary>
+        <div class="a"><p>Nowhere: everything stays in your SQL Server. DBHealth doesn't contact the developer and doesn't send usage statistics.</p><p>The only exception is the AI optimizer. It is off until an administrator turns it on and enters a key for their own AI service. After that, the text of a selected query is sent to that service only when you press the button, and you see exactly what will be sent beforehand.</p></div>
+      </details>
+      <details>
+        <summary>Do I need agents on database servers?</summary>
+        <div class="a"><p>No. SQL Server and PostgreSQL are polled over the network with ordinary queries to system views. Windows metrics are collected over WinRM HTTPS; you only need to enable the listener on the host, and the package includes a script for that.</p></div>
+      </details>
+      <details>
+        <summary>How much load does DBHealth put on monitored servers?</summary>
+        <div class="a"><p>Little: the collector runs lightweight queries against DMVs and pg_stat_*. The tray icon shows how much SQL Server CPU the DBHealth sessions use. You can pause collection during maintenance.</p></div>
+      </details>
+      <details>
+        <summary>Does it work without Active Directory or on Linux?</summary>
+        <div class="a"><p>DBHealth is designed for a Windows server in a domain: portal sign-in, the service account and server access are built on Kerberos/NTLM. PostgreSQL servers can run on any OS; OS metrics are currently collected from Windows hosts only.</p></div>
+      </details>
+      <details>
+        <summary>How long is history kept?</summary>
+        <div class="a"><p>365 days by default, for metrics, query statistics and database sizes alike. Old data is removed by a SQL Server Agent job in the storage database.</p></div>
+      </details>
+      <details>
+        <summary>How do I upgrade?</summary>
+        <div class="a"><p>Download the new package and run <code>DBHealth.Setup.exe</code> from it. The wizard finds the installation and offers "Update" with your previous settings; the storage schema upgrades itself.</p></div>
+      </details>
+      <details>
+        <summary>Can I use it at my company?</summary>
+        <div class="a"><p>Yes, DBHealth is distributed free of charge. The exact terms are in the <a href="terms.html">license</a>.</p></div>
+      </details>
+      <details>
+        <summary>How do I report a bug?</summary>
+        <div class="a"><p>Use the <a href="#feedback">feedback form</a>. Describe what you did and what you saw, and include the version (shown at the bottom left of the portal). Please don't send server names, query text or other internal data of your company.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="./"><img src="../assets/img/logo.svg" alt="" width="30" height="30"><span>DB<span class="acc">Health</span></span></a>
+      <p>Free SQL Server and PostgreSQL monitoring that runs inside your network.</p>
+    </div>
+    <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#scenarios">Use cases</a></li><li><a href="#how">How it works</a></li><li><a href="#install">Install</a></li></ul></div>
+    <div><h4>Project</h4><ul><li><a href="#download">Download</a></li><li><a href="#donate">Support us</a></li><li><a href="#feedback">Feedback</a></li><li hidden><a data-project-link href="#" target="_blank" rel="noopener noreferrer">Project page</a></li></ul></div>
+    <div><h4>Documents</h4><ul><li><a href="terms.html">License and terms</a></li><li><a href="terms.html#privacy">Privacy</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    <div class="copy"><span>© <span data-year>2026</span> DBHealth</span><span>Provided "as is", without warranty or support.</span><span>SQL Server and Windows are trademarks of Microsoft; PostgreSQL is a trademark of the PostgreSQL Community Association. This project is not affiliated with them.</span></div>
+  </div>
+</footer>
+</body>
+</html>

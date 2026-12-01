@@ -1,0 +1,21 @@
+name: Вопрос
+description: Как что-то устроено или как это сделать
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Сначала загляните в раздел «Вопросы и ответы» на сайте и в README.txt внутри пакета.
+        Техподдержки нет: ответить может автор или другие пользователи, а может и никто.
+        Не вставляйте внутренние данные вашей компании: вопрос публичный.
+  - type: textarea
+    id: question
+    attributes:
+      label: Вопрос
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Версия DBHealth
+      placeholder: "0.2.0"
