@@ -22,12 +22,12 @@
 <link rel="alternate" hreflang="en" href="https://dbhealthmonitor.com/">
 <link rel="alternate" hreflang="x-default" href="https://dbhealthmonitor.com/">
 <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
-<link rel="stylesheet" href="assets/site.css?v=0.2.0-3">
+<link rel="stylesheet" href="assets/site.css?v=0.2.0-4">
 <script>(function(){try{var q=/[?&]theme=(light|dark)/.exec(location.search),t=q?q[1]:localStorage.getItem("dbhealth.site.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-<script src="config.js?v=0.2.0-3" defer></script>
-<script src="assets/qr.js?v=0.2.0-3" defer></script>
-<script src="assets/site.js?v=0.2.0-3" defer></script>
-<script src="assets/demo.js?v=0.2.0-3" defer></script>
+<script src="config.js?v=0.2.0-4" defer></script>
+<script src="assets/qr.js?v=0.2.0-4" defer></script>
+<script src="assets/site.js?v=0.2.0-4" defer></script>
+<script src="assets/demo.js?v=0.2.0-4" defer></script>
 </head>
 <body>
 
@@ -39,6 +39,7 @@
       <a href="#scenarios">Use cases</a>
       <a href="#how">How it works</a>
       <a href="#install">Install</a>
+      <a href="#api">API</a>
       <a href="#download">Download</a>
       <a href="#feedback">Feedback</a>
       <a href="#faq">FAQ</a>
@@ -528,7 +529,7 @@
         </div>
       </div>
       <div class="card">
-        <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11L10 21.5l8.5-11H12z"/></svg></span>Five steps</div>
+        <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11L10 21.5l8.5-11H12z"/></svg></span>Six steps</div>
         <div class="bd">
           <ol class="steps">
             <li><b>Download and unpack</b>Put <span class="mono" data-dl-file>DBHealth-0.2.0.zip</span> on the server that will run DBHealth.</li>
@@ -538,6 +539,7 @@
               <div class="code">.\Test-WinRmHttps.ps1 -Account DOMAIN\svc_dbhealth
 .\Enable-WinRmHttps.ps1 -AllowFrom &lt;DBHealth server IP&gt; -Account DOMAIN\svc_dbhealth -WhatIf</div>
               If the host also runs IIS or SSRS, the collector switches to the port SPN <code>HTTP/host:5986</code> by itself.</li>
+            <li><b>Connect your own systems</b>Optional: issue an API key and pull metrics, alerts and inventory with scripts. See the <a href="#api">API</a> section.</li>
             <li><b>Upgrade with one button</b>Run Setup from the new package. It finds the installation, offers "Update" with your previous settings and upgrades the storage schema automatically.</li>
           </ol>
         </div>
@@ -546,8 +548,69 @@
   </div>
 </section>
 
+<!-- ================= API ================= -->
+<section id="api">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">API</div>
+      <h2>Pull the data into your own systems</h2>
+      <p>The portal has a REST API: everything you see on the screens is available to scripts. Metrics into Grafana or Excel, alerts into a messenger, inventory into a CMDB, scheduled reports.</p>
+    </div>
+    <div class="inst">
+      <div class="card">
+        <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14.5 8.5l2 2"/></svg></span>How to connect</div>
+        <div class="bd">
+          <ol class="steps">
+            <li><b>Issue a key in the portal</b>Administration → API keys. Name the system the key is for, pick a role and a validity period. The key (<code>dbh_…</code>) is shown only once, so save it right away.</li>
+            <li><b>Pick a role</b>"Read" gives read-only access to all portal data, which is enough for exports and bots. "Administrator" can also change settings. A revoked key stops working immediately.</li>
+            <li><b>Send the key in a header</b>Call <code>https://&lt;portal address&gt;/api/v1/…</code> with the <code>X-Api-Key</code> header. Responses are JSON, times are in UTC.</li>
+            <li><b>Open the full reference</b>The OpenAPI spec is on your server at <code>/api/v1/openapi.json</code>. Open it in Postman, Insomnia or Swagger UI to see every method and field.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span>Example</div>
+        <div class="bd">
+          <p class="api-p">PowerShell: active alerts and the latest metric values for all instances.</p>
+          <div class="code">$base = 'https://dbhealth.contoso.local:8443/api/v1'
+$h    = @{ 'X-Api-Key' = 'dbh_…' }   # key from the portal
+
+# active alerts
+Invoke-RestMethod "$base/alarms?active=true" -Headers $h
+
+# CPU and PLE for all instances
+$q = 'metric=cpu.sql&amp;metric=mem.ple'
+Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
+          <p class="api-p">The same from any system, for example curl:</p>
+          <div class="code">curl -H "X-Api-Key: dbh_…" \
+  https://dbhealth.contoso.local:8443/api/v1/instances</div>
+          <p class="api-p muted">The portal address in the examples is made up, use your own. Treat the key like a password: keep it in a secret store, not in the script text.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card api-eps">
+      <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span>What you can get<span class="grow"></span><span class="hint">main methods, the full list is in openapi.json</span></div>
+      <div class="tw">
+        <table class="mtbl">
+          <thead><tr><th>Request</th><th>Returns</th></tr></thead>
+          <tbody>
+                <tr><td><code>GET /instances, /hosts</code></td><td>Inventory: database instances and hosts, versions, current state</td></tr>
+                <tr><td><code>GET /metrics/latest</code></td><td>Latest metric values for all instances (CPU, PLE, batch requests, connections)</td></tr>
+                <tr><td><code>GET /instances/{id}/metrics?metric=…</code></td><td>Instance metric history for a <code>from</code> / <code>to</code> period</td></tr>
+                <tr><td><code>GET /hosts/{id}/metrics</code></td><td>Host OS metrics: CPU, memory, disks, network</td></tr>
+                <tr><td><code>GET /instances/{id}/waits, /sessions, /blocking</code></td><td>Waits, current sessions and blocking chains</td></tr>
+                <tr><td><code>GET /queries/top</code></td><td>The heaviest queries for a period, across all instances or for one</td></tr>
+                <tr><td><code>GET /instances/{id}/dbsize, /dbgrowth</code></td><td>Database sizes and growth</td></tr>
+                <tr><td><code>GET /alarms?active=true</code></td><td>Alerts: active ones or for a period</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= DOWNLOAD ================= -->
-<section id="download">
+<section id="download" class="alt">
   <div class="wrap">
     <div class="sec-head">
       <div class="kicker">Download</div>
@@ -579,7 +642,7 @@
 </section>
 
 <!-- ================= FEEDBACK ================= -->
-<section id="feedback" class="alt">
+<section id="feedback">
   <div class="wrap">
     <div class="sec-head">
       <div class="kicker">Feedback</div>
@@ -629,7 +692,7 @@
 </section>
 
 <!-- ================= FAQ ================= -->
-<section id="faq">
+<section id="faq" class="alt">
   <div class="wrap">
     <div class="sec-head">
       <div class="kicker">FAQ</div>
@@ -717,7 +780,7 @@
       <a class="brand" href="./"><img src="assets/img/logo.svg" alt="" width="30" height="30"><span>DB<span class="acc">Health</span></span></a>
       <p>Free SQL Server and PostgreSQL monitoring that runs inside your network.</p>
     </div>
-    <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#scenarios">Use cases</a></li><li><a href="#how">How it works</a></li><li><a href="#install">Install</a></li></ul></div>
+    <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#scenarios">Use cases</a></li><li><a href="#how">How it works</a></li><li><a href="#install">Install</a></li><li><a href="#api">API</a></li></ul></div>
     <div><h4>Project</h4><ul><li><a href="#download">Download</a></li><li><a href="#donate">Support us</a></li><li><a href="#feedback">Feedback</a></li><li hidden><a data-project-link href="#" target="_blank" rel="noopener noreferrer">Project page</a></li></ul></div>
     <div><h4>Documents</h4><ul><li><a href="terms.html">License and terms</a></li><li><a href="terms.html#privacy">Privacy</a></li><li><a href="#faq">FAQ</a></li></ul></div>
     <div class="copy"><span>© <span data-year>2026</span> DBHealth</span><span>Provided "as is", without warranty or support.</span><span>SQL Server and Windows are trademarks of Microsoft; PostgreSQL is a trademark of the PostgreSQL Community Association. This project is not affiliated with them.</span></div>

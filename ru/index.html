@@ -21,12 +21,12 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
-<link rel="stylesheet" href="../assets/site.css?v=0.2.0-3">
+<link rel="stylesheet" href="../assets/site.css?v=0.2.0-4">
 <script>(function(){try{var q=/[?&]theme=(light|dark)/.exec(location.search),t=q?q[1]:localStorage.getItem("dbhealth.site.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-<script src="../config.js?v=0.2.0-3" defer></script>
-<script src="../assets/qr.js?v=0.2.0-3" defer></script>
-<script src="../assets/site.js?v=0.2.0-3" defer></script>
-<script src="../assets/demo.js?v=0.2.0-3" defer></script>
+<script src="../config.js?v=0.2.0-4" defer></script>
+<script src="../assets/qr.js?v=0.2.0-4" defer></script>
+<script src="../assets/site.js?v=0.2.0-4" defer></script>
+<script src="../assets/demo.js?v=0.2.0-4" defer></script>
 </head>
 <body>
 
@@ -38,6 +38,7 @@
       <a href="#scenarios">Сценарии</a>
       <a href="#how">Как устроено</a>
       <a href="#install">Установка</a>
+      <a href="#api">API</a>
       <a href="#download">Скачать</a>
       <a href="#feedback">Отзыв</a>
       <a href="#faq">Вопросы</a>
@@ -532,7 +533,7 @@
         </div>
       </div>
       <div class="card">
-        <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11L10 21.5l8.5-11H12z"/></svg></span>Пять шагов</div>
+        <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11L10 21.5l8.5-11H12z"/></svg></span>Шесть шагов</div>
         <div class="bd">
           <ol class="steps">
             <li><b>Скачайте и распакуйте</b>Архив <span class="mono" data-dl-file>DBHealth-0.2.0.zip</span> на сервер, где будет работать DBHealth.</li>
@@ -542,6 +543,7 @@
               <div class="code">.\Test-WinRmHttps.ps1 -Account ДОМЕН\svc_dbhealth
 .\Enable-WinRmHttps.ps1 -AllowFrom &lt;IP сервера DBHealth&gt; -Account ДОМЕН\svc_dbhealth -WhatIf</div>
               Если на хосте есть IIS или SSRS, сборщик сам перейдёт на SPN с портом <code>HTTP/хост:5986</code>.</li>
+            <li><b>Подключите свои системы</b>По желанию: выпустите ключ API и забирайте метрики, алерты и инвентарь скриптом. Подробнее в разделе <a href="#api">API</a>.</li>
             <li><b>Обновляйтесь одной кнопкой</b>Запустите Setup из нового пакета: он найдёт установку и предложит «Обновить» с прежними настройками, а схема хранилища обновится автоматически.</li>
           </ol>
         </div>
@@ -550,8 +552,69 @@
   </div>
 </section>
 
+<!-- ================= API ================= -->
+<section id="api">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">API</div>
+      <h2>Забирайте данные в свои системы</h2>
+      <p>У портала есть REST API: всё, что видно на экранах, можно получить скриптом. Метрики в Grafana или Excel, алерты в мессенджер, инвентарь в CMDB, отчёты по расписанию.</p>
+    </div>
+    <div class="inst">
+      <div class="card">
+        <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14.5 8.5l2 2"/></svg></span>Как подключиться</div>
+        <div class="bd">
+          <ol class="steps">
+            <li><b>Выпустите ключ в портале</b>«Администрирование» → «Ключи API». Укажите, для какой системы ключ, роль и срок действия. Ключ вида <code>dbh_…</code> показывается один раз: сохраните его сразу.</li>
+            <li><b>Выберите роль</b>«Чтение» даёт все данные портала только на чтение, этого хватает для выгрузок и ботов. «Администратор» может ещё и менять настройки. Отозванный ключ перестаёт действовать сразу.</li>
+            <li><b>Передавайте ключ в заголовке</b>Каждый запрос к <code>https://&lt;адрес портала&gt;/api/v1/…</code> с заголовком <code>X-Api-Key</code>. Ответы в JSON, время в UTC.</li>
+            <li><b>Откройте полное описание</b>Спецификация OpenAPI лежит на вашем сервере: <code>/api/v1/openapi.json</code>. Её можно открыть в Postman, Insomnia или Swagger UI и посмотреть все методы и поля.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span>Пример</div>
+        <div class="bd">
+          <p class="api-p">PowerShell: активные алерты и последние значения метрик по всем экземплярам.</p>
+          <div class="code">$base = 'https://dbhealth.contoso.local:8443/api/v1'
+$h    = @{ 'X-Api-Key' = 'dbh_…' }   # ключ из портала
+
+# активные алерты
+Invoke-RestMethod "$base/alarms?active=true" -Headers $h
+
+# CPU и PLE по всем экземплярам
+$q = 'metric=cpu.sql&amp;metric=mem.ple'
+Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
+          <p class="api-p">То же из любой системы, например curl:</p>
+          <div class="code">curl -H "X-Api-Key: dbh_…" \
+  https://dbhealth.contoso.local:8443/api/v1/instances</div>
+          <p class="api-p muted">Адрес портала в примерах вымышленный, подставьте свой. Ключ храните как пароль: в хранилище секретов, а не в тексте скрипта.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card api-eps">
+      <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span>Что можно получить<span class="grow"></span><span class="hint">основные методы, полный список в openapi.json</span></div>
+      <div class="tw">
+        <table class="mtbl">
+          <thead><tr><th>Запрос</th><th>Что возвращает</th></tr></thead>
+          <tbody>
+                <tr><td><code>GET /instances, /hosts</code></td><td>Инвентарь: экземпляры СУБД и хосты, версии, текущее состояние</td></tr>
+                <tr><td><code>GET /metrics/latest</code></td><td>Последние значения метрик по всем экземплярам (CPU, PLE, запросы в секунду, подключения)</td></tr>
+                <tr><td><code>GET /instances/{id}/metrics?metric=…</code></td><td>История метрик экземпляра за период <code>from</code> / <code>to</code></td></tr>
+                <tr><td><code>GET /hosts/{id}/metrics</code></td><td>Метрики ОС хоста: CPU, память, диски, сеть</td></tr>
+                <tr><td><code>GET /instances/{id}/waits, /sessions, /blocking</code></td><td>Ожидания, текущие сессии и цепочки блокировок</td></tr>
+                <tr><td><code>GET /queries/top</code></td><td>Самые тяжёлые запросы за период, по всем экземплярам или по одному</td></tr>
+                <tr><td><code>GET /instances/{id}/dbsize, /dbgrowth</code></td><td>Размеры баз и их рост</td></tr>
+                <tr><td><code>GET /alarms?active=true</code></td><td>Алерты: активные или за период</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= СКАЧАТЬ ================= -->
-<section id="download">
+<section id="download" class="alt">
   <div class="wrap">
     <div class="sec-head">
       <div class="kicker">Скачать</div>
@@ -583,7 +646,7 @@
 </section>
 
 <!-- ================= ОБРАТНАЯ СВЯЗЬ ================= -->
-<section id="feedback" class="alt">
+<section id="feedback">
   <div class="wrap">
     <div class="sec-head">
       <div class="kicker">Обратная связь</div>
@@ -633,7 +696,7 @@
 </section>
 
 <!-- ================= FAQ ================= -->
-<section id="faq">
+<section id="faq" class="alt">
   <div class="wrap">
     <div class="sec-head">
       <div class="kicker">Вопросы и ответы</div>
@@ -717,7 +780,7 @@
       <a class="brand" href="./"><img src="../assets/img/logo.svg" alt="" width="30" height="30"><span>DB<span class="acc">Health</span></span></a>
       <p>Бесплатный мониторинг SQL Server и PostgreSQL, который работает в вашей сети.</p>
     </div>
-    <div><h4>Продукт</h4><ul><li><a href="#features">Возможности</a></li><li><a href="#scenarios">Сценарии</a></li><li><a href="#how">Как устроено</a></li><li><a href="#install">Установка</a></li></ul></div>
+    <div><h4>Продукт</h4><ul><li><a href="#features">Возможности</a></li><li><a href="#scenarios">Сценарии</a></li><li><a href="#how">Как устроено</a></li><li><a href="#install">Установка</a></li><li><a href="#api">API</a></li></ul></div>
     <div><h4>Проект</h4><ul><li><a href="#download">Скачать</a></li><li><a href="#donate">Поддержать</a></li><li><a href="#feedback">Обратная связь</a></li><li hidden><a data-project-link href="#" target="_blank" rel="noopener noreferrer">Страница проекта</a></li></ul></div>
     <div><h4>Документы</h4><ul><li><a href="terms.html">Лицензия и условия</a></li><li><a href="terms.html#privacy">Конфиденциальность</a></li><li><a href="#faq">Вопросы и ответы</a></li></ul></div>
     <div class="copy"><span>© <span data-year>2026</span> DBHealth</span><span>Предоставляется «как есть», без гарантий и поддержки.</span><span>SQL Server и Windows являются товарными знаками Microsoft, PostgreSQL является товарным знаком PostgreSQL Community Association. Проект с ними не связан.</span></div>

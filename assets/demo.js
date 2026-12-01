@@ -12,7 +12,7 @@
 
   /* ---------- Тексты ---------- */
   var L = EN ? {
-    tag: "Live demo · test data", aria: "Interactive DBHealth portal demo with test data",
+    tag: "Live demo · test data", coach: "Try it: click a section or a tile", aria: "Interactive DBHealth portal demo with test data",
     views: { overview: "Overview", instances: "Instances", hosts: "Hosts", alerts: "Alerts", insights: "Query Insights", explorer: "Query Explorer", templates: "Alert templates" },
     per: { h1: "1 h", h24: "24 h", d7: "7 d" }, perLong: { h1: "last hour", h24: "last 24 hours", d7: "last 7 days" },
     kInst: "Instances", kHosts: "Hosts", kAlerts: "Active alerts", kSize: "Database size", tb: "TB",
@@ -30,7 +30,7 @@
     tplOn: function (a, b) { return a + " of " + b + " templates on"; },
     min: "min", h: "h", ago: " ago", s: "s", u: { ms: "ms", s: "s", min: "min" }
   } : {
-    tag: "Демо · тестовые данные", aria: "Интерактивное демо портала DBHealth на тестовых данных",
+    tag: "Демо · тестовые данные", coach: "Попробуйте: нажмите на раздел или плитку", aria: "Интерактивное демо портала DBHealth на тестовых данных",
     views: { overview: "Обзор", instances: "Экземпляры СУБД", hosts: "Хосты", alerts: "Алерты", insights: "Query Insights", explorer: "Query Explorer", templates: "Шаблоны алертов" },
     per: { h1: "1 ч", h24: "24 ч", d7: "7 д" }, perLong: { h1: "за последний час", h24: "за 24 часа", d7: "за 7 дней" },
     kInst: "Экземпляров", kHosts: "Хостов", kAlerts: "Активных алертов", kSize: "Размер баз", tb: "ТБ",
@@ -107,13 +107,14 @@
       return '<button type="button" data-view="' + v + '"' + (v === st.view ? ' class="on"' : "") + ">" + L.views[v] + "</button>";
     }).join("") + "</div>";
   };
+  var GO = '<svg class="dm-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
   var bar = function (pct, color) { return '<span class="dm-bar"><i style="width:' + Math.max(2, Math.min(100, pct)) + "%;background:var(--" + color + ')"></i></span>'; };
 
   function overview() {
     var tiles = INST.map(function (i) {
-      if (i.down) return '<button type="button" class="tile c-fatal" data-inst="' + i.id + '"><div class="tt">' + i.id + '</div><div class="val" style="font-size:12px;font-weight:600">' + L.down + '</div><div class="meter"><i style="width:0"></i></div></button>';
+      if (i.down) return '<button type="button" class="tile c-fatal" data-inst="' + i.id + '"><div class="tt">' + i.id + GO + '</div><div class="val" style="font-size:12px;font-weight:600">' + L.down + '</div><div class="meter"><i style="width:0"></i></div></button>';
       var c = i.cpu[st.per];
-      return '<button type="button" class="tile ' + cls(c) + '" data-inst="' + i.id + '"><div class="tt">' + i.id + '</div><div class="val">' + c + "<small>" + L.cpu + '</small></div><div class="meter"><i style="width:' + c + '%"></i></div></button>';
+      return '<button type="button" class="tile ' + cls(c) + '" data-inst="' + i.id + '"><div class="tt">' + i.id + GO + '</div><div class="val">' + c + "<small>" + L.cpu + '</small></div><div class="meter"><i style="width:' + c + '%"></i></div></button>';
     }).join("");
     return head(L.views.overview, true) +
       '<div class="kpis"><div class="kpi"><b>24</b><span>' + L.kInst + '</span></div><div class="kpi"><b>18</b><span>' + L.kHosts + "</span></div>" +
@@ -213,8 +214,10 @@
   win.setAttribute("role", "region");
   win.setAttribute("data-demo-on", "");
   var bar0 = win.querySelector(".win-bar");
-  if (bar0) bar0.insertAdjacentHTML("beforeend", '<span class="demo-tag">' + L.tag + "</span>");
+  if (bar0) bar0.insertAdjacentHTML("beforeend", '<span class="demo-tag"><span class="dm-dot"></span>' + L.tag + "</span>");
   side.querySelectorAll("[data-view]").forEach(function (n) { n.setAttribute("role", "button"); n.setAttribute("tabindex", "0"); });
+  win.insertAdjacentHTML("beforeend", '<div class="dm-coach" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.9-2.5L4 14.8a1.5 1.5 0 0 1 2.3-1.9L9 15.5"/></svg><span>' + L.coach + "</span></div>");
+  var used = function () { win.setAttribute("data-demo-used", ""); };
 
   function go(el) {
     if (el.hasAttribute("data-view")) { st.view = el.getAttribute("data-view"); st.inst = null; st.open = -1; render(); return true; }
@@ -226,16 +229,16 @@
     return false;
   }
   var SEL = "[data-view],[data-per],[data-inst],[data-back],[data-q],[data-tpl]";
-  win.addEventListener("click", function (e) { var el = e.target.closest(SEL); if (el && win.contains(el)) go(el); });
+  win.addEventListener("click", function (e) { var el = e.target.closest(SEL); if (el && win.contains(el) && go(el)) used(); });
   win.addEventListener("keydown", function (e) {
     if (e.key !== "Enter" && e.key !== " ") return;
     var el = e.target.closest(SEL);
     if (!el || el.tagName === "BUTTON" || el.tagName === "INPUT") return;   // у кнопок Enter/пробел работают сами
-    e.preventDefault(); go(el);
+    e.preventDefault(); if (go(el)) used();
   });
   win.addEventListener("input", function (e) {
     if (!e.target.hasAttribute("data-search")) return;
-    st.q = e.target.value; st.open = -1;
+    st.q = e.target.value; st.open = -1; used();
     var box = main.querySelector("[data-qlist]"); if (box) box.innerHTML = explorerList();
   });
   render();
