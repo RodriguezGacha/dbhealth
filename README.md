@@ -12,6 +12,8 @@
 
 DBHealth распространяется бесплатно и **«как есть»**, без гарантий и без технической поддержки. Сообщения читаются, но ответ не гарантирован. Пожалуйста, не публикуйте в задачах имена серверов, тексты запросов и другие внутренние данные вашей компании.
 
+Интерфейс программы на русском и английском.
+
 В этом репозитории лежит сайт dbhealthmonitor.com (статический, GitHub Pages) и релизы программы.
 
 ## English
@@ -24,6 +26,6 @@ DBHealth распространяется бесплатно и **«как ес�
 
 DBHealth is free and provided **"as is"**, without warranty and without technical support. Every message is read, but a reply is not guaranteed. Please do not post server names, query texts or other internal data of your company in issues.
 
-The product interface is currently in Russian only.
+The product interface is available in English and Russian.
 
 This repository holds the dbhealthmonitor.com website (static, GitHub Pages) and the program releases.
