@@ -2,8 +2,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Написать приватно
-    url: https://dbhealthmonitor.com/#feedback
+    url: https://dbhealthmonitor.com/ru/#feedback
     about: Форма на сайте, сообщение увидит только автор. Подходит, если не хотите писать публично.
   - name: Private message (English)
-    url: https://dbhealthmonitor.com/en/#feedback
+    url: https://dbhealthmonitor.com/#feedback
     about: A form on the website, only the author sees your message. Use it if you do not want to write publicly.

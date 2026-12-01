@@ -6,7 +6,7 @@
 
 **Бесплатный мониторинг производительности SQL Server и PostgreSQL**, который ставится на ваш сервер в домене Active Directory. Обзор парка серверов, тяжёлые запросы, ожидания и блокировки, CPU, память и диски хостов, рост баз, алерты и резервные копии. Без агентов на серверах СУБД, данные не покидают вашу сеть.
 
-- Сайт: https://dbhealthmonitor.com
+- Сайт: https://dbhealthmonitor.com/ru/
 - Скачать: [последний релиз](https://github.com/RodriguezGacha/dbhealth/releases/latest)
 - Сообщить об ошибке или предложить идею: [Issues](https://github.com/RodriguezGacha/dbhealth/issues/new/choose)
 
@@ -18,7 +18,7 @@ DBHealth распространяется бесплатно и **«как ес�
 
 **Free performance monitoring for SQL Server and PostgreSQL** that you install on your own server in an Active Directory domain. Server fleet overview, heavy queries, waits and blocking, host CPU, memory and disks, database growth, alerts and backups. No agents on database servers, and your data never leaves your network.
 
-- Website: https://dbhealthmonitor.com/en/
+- Website: https://dbhealthmonitor.com
 - Download: [latest release](https://github.com/RodriguezGacha/dbhealth/releases/latest)
 - Report a bug or suggest an idea: [Issues](https://github.com/RodriguezGacha/dbhealth/issues/new/choose)
 
