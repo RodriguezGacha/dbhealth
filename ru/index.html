@@ -21,11 +21,12 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
-<link rel="stylesheet" href="../assets/site.css?v=0.2.0-2">
+<link rel="stylesheet" href="../assets/site.css?v=0.2.0-3">
 <script>(function(){try{var q=/[?&]theme=(light|dark)/.exec(location.search),t=q?q[1]:localStorage.getItem("dbhealth.site.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-<script src="../config.js?v=0.2.0-2" defer></script>
-<script src="../assets/qr.js?v=0.2.0-2" defer></script>
-<script src="../assets/site.js?v=0.2.0-2" defer></script>
+<script src="../config.js?v=0.2.0-3" defer></script>
+<script src="../assets/qr.js?v=0.2.0-3" defer></script>
+<script src="../assets/site.js?v=0.2.0-3" defer></script>
+<script src="../assets/demo.js?v=0.2.0-3" defer></script>
 </head>
 <body>
 
@@ -83,7 +84,7 @@
     </div>
 
     <!-- Макет окна портала (демо-данные, вымышленные имена) -->
-    <div class="win" role="img" aria-label="Портал DBHealth: обзор парка серверов, тепловая карта загрузки CPU">
+    <div class="win" data-demo role="img" aria-label="Портал DBHealth: обзор парка серверов, тепловая карта загрузки CPU">
       <div class="win-bar"><i></i><i></i><i></i>
         <span class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>dbhealth.contoso.local:8443</span>
       </div>
@@ -91,22 +92,22 @@
         <aside class="app-side">
           <div class="app-logo"><img src="../assets/img/logo.svg" alt=""><span>DB<span class="acc">Health</span></span></div>
           <div class="app-nh">Мониторинг</div>
-          <div class="app-ni on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="5" height="5" rx="1.2"/><rect x="9.5" y="3" width="5" height="5" rx="1.2" opacity=".55"/><rect x="16" y="3" width="5" height="5" rx="1.2"/><rect x="3" y="9.5" width="5" height="5" rx="1.2" opacity=".55"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2"/><rect x="16" y="9.5" width="5" height="5" rx="1.2" opacity=".55"/><rect x="3" y="16" width="5" height="5" rx="1.2"/><rect x="9.5" y="16" width="5" height="5" rx="1.2" opacity=".55"/><rect x="16" y="16" width="5" height="5" rx="1.2"/></svg>Обзор</div>
-          <div class="app-ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V5.5"/><path d="M4 12v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V12"/></svg>Экземпляры СУБД</div>
-          <div class="app-ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3.5" width="18" height="7" rx="2"/><rect x="3" y="13.5" width="18" height="7" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg>Хосты</div>
-          <div class="app-ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>Алерты<span class="badge">3</span></div>
+          <div class="app-ni on" data-view="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="5" height="5" rx="1.2"/><rect x="9.5" y="3" width="5" height="5" rx="1.2" opacity=".55"/><rect x="16" y="3" width="5" height="5" rx="1.2"/><rect x="3" y="9.5" width="5" height="5" rx="1.2" opacity=".55"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2"/><rect x="16" y="9.5" width="5" height="5" rx="1.2" opacity=".55"/><rect x="3" y="16" width="5" height="5" rx="1.2"/><rect x="9.5" y="16" width="5" height="5" rx="1.2" opacity=".55"/><rect x="16" y="16" width="5" height="5" rx="1.2"/></svg>Обзор</div>
+          <div class="app-ni" data-view="instances"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V5.5"/><path d="M4 12v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V12"/></svg>Экземпляры СУБД</div>
+          <div class="app-ni" data-view="hosts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3.5" width="18" height="7" rx="2"/><rect x="3" y="13.5" width="18" height="7" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg>Хосты</div>
+          <div class="app-ni" data-view="alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>Алерты<span class="badge">4</span></div>
           <div class="app-nh">Аналитика</div>
-          <div class="app-ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>Query Insights</div>
-          <div class="app-ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V5.5"/><path d="M4 12v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V12"/></svg>Query Explorer</div>
+          <div class="app-ni" data-view="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>Query Insights</div>
+          <div class="app-ni" data-view="explorer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V5.5"/><path d="M4 12v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V12"/></svg>Query Explorer</div>
           <div class="app-nh">Система</div>
-          <div class="app-ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>Шаблоны алертов</div>
+          <div class="app-ni" data-view="templates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>Шаблоны алертов</div>
         </aside>
         <div class="app-main">
           <div class="app-h"><b>Обзор</b><span class="grow"></span><span class="seg"><span>1 ч</span><span class="on">24 ч</span><span>7 д</span></span></div>
           <div class="kpis">
             <div class="kpi"><b>24</b><span>Экземпляров</span></div>
             <div class="kpi"><b>18</b><span>Хостов</span></div>
-            <div class="kpi"><b style="color:var(--crit-text)">3</b><span>Активных алертов</span></div>
+            <div class="kpi"><b style="color:var(--crit-text)">4</b><span>Активных алертов</span></div>
             <div class="kpi"><b>1,2<small class="muted" style="font-size:11px"> ТБ</small></b><span>Размер баз</span></div>
           </div>
           <div class="tiles">
