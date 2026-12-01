@@ -1,5 +1,5 @@
-name: Ошибка
-description: Что-то работает не так, как ожидалось
+name: Ошибка / Bug
+description: Что-то работает не так, как ожидалось / Something does not work as expected
 labels: [bug]
 body:
   - type: markdown
@@ -10,48 +10,56 @@ body:
 
         ⚠️ Задача публичная. Не вставляйте имена серверов, домены, тексты запросов, учётные данные
         и другие внутренние сведения вашей компании. Опишите проблему своими словами.
+
+        ---
+
+        Thank you for taking the time to write. DBHealth is provided "as is", **there is no support**:
+        every message is read, but a reply or a fix date is not guaranteed. You can write in English or Russian.
+
+        ⚠️ This issue is public. Do not paste server names, domains, query texts, credentials
+        or other internal details of your company. Describe the problem in your own words.
   - type: input
     id: version
     attributes:
-      label: Версия DBHealth
-      description: Внизу слева в портале («Версия 0.2.0 · сборка …»)
+      label: Версия DBHealth / DBHealth version
+      description: Внизу слева в портале («Версия 0.2.0 · сборка …») / Bottom left of the portal
       placeholder: "0.2.0"
     validations:
       required: true
   - type: dropdown
     id: area
     attributes:
-      label: Где проблема
+      label: Где проблема / Area
       options:
-        - Установка или обновление (Setup)
-        - Обзор / экземпляры
-        - Хосты (WinRM, CPU, память, диски)
+        - Установка или обновление / Setup or upgrade
+        - Обзор, экземпляры / Overview, instances
+        - Хосты (WinRM, CPU, память, диски) / Hosts (WinRM, CPU, memory, disks)
         - Query Insights / Query Explorer
-        - Алерты
-        - Рост баз / резервные копии
-        - Администрирование, вход, права
-        - Другое
+        - Алерты / Alerts
+        - Рост баз, резервные копии / Database growth, backups
+        - Администрирование, вход, права / Administration, sign-in, permissions
+        - Другое / Other
     validations:
       required: true
   - type: dropdown
     id: engine
     attributes:
-      label: СУБД
+      label: СУБД / Database engine
       multiple: true
       options:
         - SQL Server
         - PostgreSQL
-        - Не относится
+        - Не относится / Not applicable
   - type: textarea
     id: what
     attributes:
-      label: Что произошло
-      description: Что делали, что увидели, что ожидали увидеть
+      label: Что произошло / What happened
+      description: Что делали, что увидели, что ожидали увидеть / What you did, what you saw, what you expected
     validations:
       required: true
   - type: textarea
     id: details
     attributes:
-      label: Подробности
-      description: Текст ошибки, фрагмент журнала (`<папка>\logs\setup-*.log`, журнал событий Application). Уберите из него имена серверов и учёток.
+      label: Подробности / Details
+      description: Текст ошибки, фрагмент журнала (`<папка>\logs\setup-*.log`, журнал событий Application). Уберите из него имена серверов и учёток. / Error text, log excerpt (`<folder>\logs\setup-*.log`, Application event log). Remove server and account names.
       render: text
