@@ -79,6 +79,8 @@
   /* ---------- Переходы по разделам: плавная прокрутка без #якоря в адресной строке ----------
      В разметке остаются обычные href="#раздел", поэтому без JS всё работает как раньше. */
   var samePage = function (p) { return p.replace(/index\.html?$/i, ""); };
+  // Свёрнутый блок (например, «Поддержать проект») раскрываем, когда к нему ведёт ссылка.
+  function openFolded(el) { $$("details[data-open-on-nav]", el).forEach(function (d) { d.open = true; }); }
   function cleanUrl() { if (location.hash && history.replaceState) history.replaceState(history.state, "", location.pathname + location.search); }
   document.addEventListener("click", function (ev) {
     var a = ev.target.closest ? ev.target.closest("a[href]") : null;
@@ -88,6 +90,7 @@
     var id = decodeURIComponent(u.hash.slice(1)), el = id ? document.getElementById(id) : null;
     if (id && !el) return;
     ev.preventDefault();
+    if (el) openFolded(el);
     if (el && id !== "top") el.scrollIntoView(); else window.scrollTo(0, 0);   // плавность задаёт CSS scroll-behavior
     cleanUrl();
     if (el) { if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true }); }
@@ -95,7 +98,7 @@
   // Пришли по ссылке вида terms.html#privacy: сами встаём на раздел (без анимации), потом чистим адрес.
   if (location.hash) window.addEventListener("load", function () {
     var el = null; try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* кривой якорь */ }
-    if (el) { root.style.scrollBehavior = "auto"; el.scrollIntoView(); root.style.scrollBehavior = ""; }
+    if (el) { openFolded(el); root.style.scrollBehavior = "auto"; el.scrollIntoView(); root.style.scrollBehavior = ""; }
     cleanUrl();
   });
 

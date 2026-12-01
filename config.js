@@ -16,7 +16,7 @@ window.DBH_CONFIG = {
     // Страница со списком изменений (GitHub Releases и т. п.), необязательно.
     releaseNotesUrl: "https://github.com/RodriguezGacha/dbhealth/releases/tag/v0.2.0",
     // SHA-256 архива: по нему посетитель сверяет целостность файла.
-    sha256: "B6AC20FD44F63698BF7417730031A633096698CFB472568A39F7EF02D7C0583E",
+    sha256: "1A29765114E800B289EAC64DB6B9C8AC242AA75AA32B91BF938329012EF29687",
     released: "2026-12-01"
   },
 

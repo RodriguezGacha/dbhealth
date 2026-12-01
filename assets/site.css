@@ -336,10 +336,21 @@ section + section { border-top: 1px solid var(--line); }
 .crypto-warn { display: flex; gap: 8px; margin: 12px 0 0; font-size: 13px; color: var(--fg2); }
 .crypto-warn svg { width: 18px; height: 18px; flex: none; margin-top: 1px; color: var(--warn-text); }
 @media (max-width: 640px) { .crypto { grid-template-columns: minmax(0, 1fr); justify-items: start; } .crypto .qr { width: 200px; } }
-.don-why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
-.don-why > div { font-size: 14px; color: var(--fg2); }
-.don-why b { display: block; color: var(--fg); margin-bottom: 4px; }
-@media (max-width: 800px) { .don-why { grid-template-columns: 1fr; } }
+/* Пожертвования: скромный свёрнутый блок в конце страницы, без своего заголовка раздела */
+.support-sec { padding: 40px 0 56px; }
+.support { max-width: 880px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); }
+.support > summary { list-style: none; display: flex; align-items: center; gap: 14px; padding: 14px 18px; cursor: pointer; border-radius: var(--r); }
+.support > summary::-webkit-details-marker { display: none; }
+.support > summary:hover .support-t { color: var(--accent); }
+.support-ic, .support .chev { width: 20px; height: 20px; flex: none; color: var(--muted); }
+.support .chev { margin-left: auto; transition: transform 160ms var(--ease-out); }
+.support[open] .chev { transform: rotate(180deg); }
+.support-txt { display: grid; gap: 2px; min-width: 0; }
+.support-t { font-weight: 600; font-size: 15px; color: var(--fg); transition: color 120ms; }
+.support-s { font-size: 13.5px; color: var(--muted); }
+.support-body { padding: 4px 18px 18px; }
+.support-body .crypto { margin-top: 0; }
+.support-body .don + .crypto { margin-top: 12px; }
 
 /* ---------- Обратная связь ---------- */
 .fb { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 24px; align-items: start; }
