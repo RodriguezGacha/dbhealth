@@ -12,9 +12,9 @@ window.DBH_CONFIG = {
     sizeMb: 185,
     // Прямая ссылка на архив, например
     // "https://github.com/<владелец>/<репозиторий>/releases/download/v0.2.0/DBHealth-0.2.0.zip"
-    url: "",
+    url: "https://github.com/RodriguezGacha/dbhealth/releases/download/v0.2.0/DBHealth-0.2.0.zip",
     // Страница со списком изменений (GitHub Releases и т. п.), необязательно.
-    releaseNotesUrl: "",
+    releaseNotesUrl: "https://github.com/RodriguezGacha/dbhealth/releases/tag/v0.2.0",
     // SHA-256 архива: по нему посетитель сверяет целостность файла.
     sha256: "B6AC20FD44F63698BF7417730031A633096698CFB472568A39F7EF02D7C0583E",
     released: "2026-12-01"
@@ -65,7 +65,7 @@ window.DBH_CONFIG = {
     formspreeId: "",
     // "владелец/репозиторий" на GitHub. Даёт ссылки на задачи рядом с формой
     // и запасной путь, пока ключ Web3Forms не вписан.
-    githubRepo: "",
+    githubRepo: "RodriguezGacha/dbhealth",
     githubDiscussions: false, // true, если в репозитории включены Discussions
     email: ""                 // только для provider "mailto"
   },
