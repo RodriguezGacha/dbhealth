@@ -129,6 +129,10 @@
   if (hash) { if (D.sha256) hash.textContent = "SHA-256: " + D.sha256; else hash.hidden = true; }
   var notes = $("[data-dl-notes]");
   if (notes) { if (isUrl(D.releaseNotesUrl)) notes.href = D.releaseNotesUrl; else notes.hidden = true; }
+  $$("[data-dl-rel]").forEach(function (a) { if (isUrl(D.releaseNotesUrl)) a.href = D.releaseNotesUrl; });
+  var vtOk = /^[0-9a-f]{64}$/i.test(D.sha256 || "");
+  $$("[data-vt-link]").forEach(function (a) { if (vtOk) a.href = "https://www.virustotal.com/gui/file/" + D.sha256.toLowerCase(); });
+  $$("[data-vt-item]").forEach(function (e) { e.hidden = !vtOk; });
   var dlReady = isUrl(D.url);
   $$("[data-dl-btn]").forEach(function (a) {
     if (dlReady) { a.href = D.url; a.setAttribute("download", ""); }

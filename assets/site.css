@@ -424,6 +424,19 @@ button.tile:hover .dm-go, button.tile:focus-visible .dm-go { opacity: 1; transfo
 .ver ul { margin: 0; padding-left: 18px; list-style: disc; display: grid; gap: 3px; font-size: 14px; color: var(--fg2); }
 @media (max-width: 640px) { .versions .hd { flex-wrap: wrap; row-gap: 2px; } .versions .hd .grow { display: none; } .versions .hd .hint { flex-basis: 100%; padding-left: 28px; } }
 
+.safe { margin-top: 24px; scroll-margin-top: 84px; }
+.safe-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; padding: 12px 18px 18px; }
+.safe-it { display: flex; gap: 14px; min-width: 0; }
+.safe-it[hidden] { display: none; }
+.safe-it .ic-tile { width: 38px; height: 38px; border-radius: 10px; flex: none; }
+.safe-it .ic-tile svg { width: 20px; height: 20px; }
+.safe-it b { display: block; color: var(--fg); font-size: 15px; margin-bottom: 3px; }
+.safe-it p { margin: 0; font-size: 14px; color: var(--fg2); }
+.safe-it code { word-break: break-all; }
+.safe-note { display: flex; gap: 10px; margin: 0 18px 18px; padding: 12px 14px; border-radius: 10px; font-size: 13.5px; color: var(--fg2); background: color-mix(in srgb, var(--warn) 9%, transparent); border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent); }
+.safe-note svg { width: 17px; height: 17px; flex: none; margin-top: 1px; color: var(--warn-text); }
+@media (max-width: 760px) { .safe-grid { grid-template-columns: minmax(0, 1fr); } }
+
 /* ---------- Поддержать ---------- */
 .don { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 12px; }
 .don a, .don .stub { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); color: var(--fg); transition: border-color 120ms, background-color 120ms, transform 120ms var(--ease-out); }

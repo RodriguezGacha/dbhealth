@@ -21,12 +21,12 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
-<link rel="stylesheet" href="../assets/site.css?v=0.3.0-1">
+<link rel="stylesheet" href="../assets/site.css?v=0.3.0-2">
 <script>(function(){try{var q=/[?&]theme=(light|dark)/.exec(location.search),t=q?q[1]:localStorage.getItem("dbhealth.site.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-<script src="../config.js?v=0.3.0-1" defer></script>
-<script src="../assets/qr.js?v=0.3.0-1" defer></script>
-<script src="../assets/site.js?v=0.3.0-1" defer></script>
-<script src="../assets/demo.js?v=0.3.0-1" defer></script>
+<script src="../config.js?v=0.3.0-2" defer></script>
+<script src="../assets/qr.js?v=0.3.0-2" defer></script>
+<script src="../assets/site.js?v=0.3.0-2" defer></script>
+<script src="../assets/demo.js?v=0.3.0-2" defer></script>
 </head>
 <body>
 
@@ -638,9 +638,19 @@ Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
       <div class="card dl-side">
         <h3>Перед установкой</h3>
         <p>DBHealth распространяется <b>«как есть»</b>, без гарантий и без технической поддержки. Попробуйте сначала на тестовом стенде.</p>
-        <p>Сверьте контрольную сумму: <code>Get-FileHash .\DBHealth-0.3.0.zip</code> в PowerShell должен показать то же значение SHA-256.</p>
+        <p>Как проверить архив перед запуском, описано <a href="#safety">ниже</a>.</p>
         <p>Условия использования описаны в <a href="terms.html">лицензии</a>.</p>
       </div>
+    </div>
+    <div class="card safe" id="safety">
+      <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span>Как убедиться, что архив безопасен</div>
+      <div class="safe-grid">
+        <div class="safe-it"><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14M5 15h14M10.5 4 8.5 20M15.5 4l-2 16"/></svg></span><div><b>Сверьте контрольную сумму</b><p>Выполните <code>Get-FileHash .\<span data-dl-file>DBHealth-0.3.0.zip</span></code> в PowerShell. SHA-256 должен совпасть со значением выше и с тем, что GitHub показывает рядом с файлом на <a data-dl-rel href="https://github.com/RodriguezGacha/dbhealth/releases" target="_blank" rel="noopener noreferrer">странице выпуска</a>.</p></div></div>
+        <div class="safe-it" data-vt-item><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><circle cx="11.5" cy="11.5" r="2.8"/><path d="m13.6 13.6 2.2 2.2"/></svg></span><div><b>Проверка антивирусами</b><p>Откройте <a data-vt-link href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">отчёт VirusTotal</a> по этому самому файлу: там вердикты более 60 антивирусов. Можно и самостоятельно загрузить туда архив.</p></div></div>
+        <div class="safe-it"><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><div><b>Что меняет установщик</b><p>Две службы Windows: DBHealth.Api (портал и API) и DBHealth.Collector; база хранилища на вашем SQL Server или PostgreSQL; одно входящее правило брандмауэра для порта портала (профиль «Домен»); сертификат HTTPS, если вы его выберете. При удалении убираются службы, правило и программа; база и журналы остаются.</p></div></div>
+        <div class="safe-it"><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/><path d="m4.5 4.5 15 15"/></svg></span><div><b>Никуда не отправляет данные</b><p>Нет телеметрии, проверки обновлений и рекламы, портал ничего не загружает из интернета. DBHealth подключается только к серверам, которые вы добавили (SQL Server, PostgreSQL, хосты Windows по WinRM), и к своему хранилищу. Необязательный ИИ-помощник по запросам выключен по умолчанию и отправляет данные только выбранному вами провайдеру с вашим ключом.</p></div></div>
+      </div>
+      <div class="safe-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2h.01"/></svg><span>Файлы программы пока не подписаны цифровой подписью, поэтому Windows может показать «Неизвестный издатель» или окно SmartScreen. Сначала сверьте контрольную сумму, и если она совпала, нажмите «Подробнее» → «Выполнить в любом случае».</span></div>
     </div>
     <div class="card versions" id="versions">
       <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4h4"/></svg></span>Версии и что нового<span class="grow"></span><a class="hint" href="https://github.com/RodriguezGacha/dbhealth/releases" target="_blank" rel="noopener noreferrer">Все выпуски на GitHub</a></div>
