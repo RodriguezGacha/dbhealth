@@ -21,12 +21,12 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
-<link rel="stylesheet" href="../assets/site.css?v=0.2.0-4">
+<link rel="stylesheet" href="../assets/site.css?v=0.3.0-1">
 <script>(function(){try{var q=/[?&]theme=(light|dark)/.exec(location.search),t=q?q[1]:localStorage.getItem("dbhealth.site.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-<script src="../config.js?v=0.2.0-4" defer></script>
-<script src="../assets/qr.js?v=0.2.0-4" defer></script>
-<script src="../assets/site.js?v=0.2.0-4" defer></script>
-<script src="../assets/demo.js?v=0.2.0-4" defer></script>
+<script src="../config.js?v=0.3.0-1" defer></script>
+<script src="../assets/qr.js?v=0.3.0-1" defer></script>
+<script src="../assets/site.js?v=0.3.0-1" defer></script>
+<script src="../assets/demo.js?v=0.3.0-1" defer></script>
 </head>
 <body>
 
@@ -68,7 +68,7 @@
         <span class="badge ok">Бесплатно до 5 экземпляров</span>
         <span class="badge ms"><svg viewBox="0 0 24 24"><path d="M4 6v12c0 1.9 3.6 3.4 8 3.4s8-1.5 8-3.4V6" fill="#b3201e"/><ellipse cx="12" cy="6" rx="8" ry="3.2" fill="#e5483f"/><path d="M7.2 17.6c2.4-2.6 5.4.9 9.6-2.2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>SQL Server</span>
         <span class="badge pg"><svg viewBox="0 0 24 24"><circle cx="14.2" cy="9.8" r="6.6" fill="#336791" stroke="#fff" stroke-width="1.1"/><path d="M8.6 3.9c-3 0-5.1 2.6-5.1 6.1 0 3.6 2.3 6.4 5.1 6.4 1.7 0 2.7-1.4 2.7-3.2V7.4c0-2-1.1-3.5-2.7-3.5z" fill="#336791" stroke="#fff" stroke-width="1.1"/><circle cx="16.6" cy="8.2" r="1.05" fill="#fff"/></svg>PostgreSQL</span>
-        <span class="badge">Версия <span data-dl-version>0.2.0</span></span>
+        <span class="badge">Версия <span data-dl-version>0.3.0</span></span>
       </div>
       <h1>Видно, <span class="acc">что тормозит</span> в&nbsp;ваших базах и&nbsp;почему</h1>
       <p class="lead">Бесплатный монитор производительности SQL Server и PostgreSQL. Ставится на ваш сервер, данные не покидают вашу сеть.</p>
@@ -133,7 +133,7 @@
     <div class="sec-head">
       <div class="kicker">Что такое DBHealth</div>
       <h2>Монитор СУБД, который живёт у вас, а не в чужом облаке</h2>
-      <p>Одна установка на Windows-сервер в вашем домене. DBHealth сам опрашивает SQL Server, PostgreSQL и Windows-хосты, хранит историю в вашем SQL Server и показывает её в веб-портале.</p>
+      <p>Одна установка на Windows-сервер в вашем домене. DBHealth сам опрашивает SQL Server, PostgreSQL и Windows-хосты, хранит историю в вашем SQL Server или PostgreSQL и показывает её в веб-портале.</p>
     </div>
     <div class="about">
       <div class="card reveal">
@@ -418,10 +418,10 @@
     <div class="sec-head">
       <div class="kicker">Как устроено</div>
       <h2>Две службы, одна база, без агентов</h2>
-      <p>Сборщик опрашивает серверы по сети, пишет историю в SQL Server хранилища, а портал показывает её в браузере. На наблюдаемые серверы ничего не устанавливается.</p>
+      <p>Сборщик опрашивает серверы по сети, пишет историю в хранилище (SQL Server или PostgreSQL), а портал показывает её в браузере. На наблюдаемые серверы ничего не устанавливается.</p>
     </div>
     <figure class="fig card reveal">
-      <svg viewBox="0 0 1100 430" role="img" aria-label="Схема: сборщик DBHealth опрашивает SQL Server, PostgreSQL и Windows-хосты, пишет в хранилище SQL Server; портал читает хранилище и отдаёт страницы пользователям по HTTPS">
+      <svg viewBox="0 0 1100 430" role="img" aria-label="Схема: сборщик DBHealth опрашивает SQL Server, PostgreSQL и Windows-хосты, пишет в хранилище SQL Server или PostgreSQL; портал читает хранилище и отдаёт страницы пользователям по HTTPS">
         <defs>
           <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker>
           <marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
@@ -476,8 +476,8 @@
           <g transform="translate(487 336)">
             <path d="M0 14 V64 A93 14 0 0 0 186 64 V14" fill="var(--panel2)" stroke="var(--line2)"/>
             <ellipse cx="93" cy="14" rx="93" ry="14" fill="var(--panel)" stroke="var(--line2)"/>
-            <text x="93" y="48" text-anchor="middle" fill="var(--fg)" font-size="14" font-weight="650">SQL Server хранилища</text>
-            <text x="93" y="66" text-anchor="middle" fill="var(--muted)" font-size="11.5">история до 365 дней</text>
+            <text x="93" y="48" text-anchor="middle" fill="var(--fg)" font-size="14" font-weight="650">SQL Server / PostgreSQL</text>
+            <text x="93" y="66" text-anchor="middle" fill="var(--muted)" font-size="11.5">хранилище, до 365 дней</text>
           </g>
           <path d="M440 186 C428 186 429 200 429 240 V300 C429 330 450 345 500 348" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ah)"/>
           <path d="M640 336 V296" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#ahm)"/>
@@ -524,7 +524,7 @@
         <div class="bd">
           <ul class="req">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3.5" width="18" height="7" rx="2"/><rect x="3" y="13.5" width="18" height="7" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg><div><b>Windows Server x64 в домене</b>Сервер для двух служб DBHealth и портала.</div></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V5.5"/><path d="M4 12v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V12"/></svg><div><b>SQL Server для хранилища</b>С SQL Server Agent (задание обслуживания секций). Базу мастер создаст сам. В режиме «Только Kerberos» хранилище должно быть на другом сервере.</div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V5.5"/><path d="M4 12v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V12"/></svg><div><b>SQL Server или PostgreSQL для хранилища</b>SQL Server с SQL Server Agent (задание обслуживания секций). PostgreSQL: порт 5432, вход Windows через gss/sspi в pg_hba (include_realm=0). Базу мастер создаст сам. В режиме «Только Kerberos» хранилище должно быть на другом сервере.</div></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.2-3.8 4.2-5.5 8-5.5s6.8 1.7 8 5.5"/></svg><div><b>Учётка служб</b>Доменная учётка или gMSA (<code>ДОМЕН\имя$</code>). Пароль вводится только в окне мастера.</div></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg><div><b>Сертификат HTTPS для портала</b>Из ЦС домена, файл PFX или самоподписанный для проверки. Всё выбирается в мастере.</div></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 5.8v5.7c0 4.6 3.1 8.3 7.5 9.7 4.4-1.4 7.5-5.1 7.5-9.7V5.8z"/><path d="m8.8 12 2.3 2.3 4.3-4.6"/></svg><div><b>Права на наблюдаемые серверы</b>SQL Server: VIEW SERVER STATE, VIEW ANY DEFINITION, CONNECT ANY DATABASE, чтение msdb. PostgreSQL: pg_monitor. Можно выдать из портала.</div></li>
@@ -536,7 +536,7 @@
         <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11L10 21.5l8.5-11H12z"/></svg></span>Шесть шагов</div>
         <div class="bd">
           <ol class="steps">
-            <li><b>Скачайте и распакуйте</b>Архив <span class="mono" data-dl-file>DBHealth-0.2.0.zip</span> на сервер, где будет работать DBHealth.</li>
+            <li><b>Скачайте и распакуйте</b>Архив <span class="mono" data-dl-file>DBHealth-0.3.0.zip</span> на сервер, где будет работать DBHealth.</li>
             <li><b>Запустите DBHealth.Setup.exe</b>Мастер пройдёт шаги «Начало → Хранилище → Учётка служб → Веб-портал → Администраторы → Установка». Кнопка «Далее» проверяет введённое; на сервере ничего не меняется до последнего шага.</li>
             <li><b>Откройте портал и добавьте серверы</b>«Добавить экземпляр»: SQL Server или PostgreSQL. Кластер FCI добавляется по сетевому имени. Не хватает прав? Кнопка «Выдать доступ…» там же.</li>
             <li><b>Включите метрики хостов</b>В пакете есть папка <code>winrm</code> со скриптами проверки и настройки. Сначала посмотрите план:
@@ -625,7 +625,7 @@ Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
       <div class="card dl-main">
         <div class="dl-file">
           <span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></span>
-          <div><b>DBHealth <span data-dl-version>0.2.0</span></b><span class="mono muted" data-dl-file>DBHealth-0.2.0.zip</span></div>
+          <div><b>DBHealth <span data-dl-version>0.3.0</span></b><span class="mono muted" data-dl-file>DBHealth-0.3.0.zip</span></div>
         </div>
         <div class="dl-meta"><span data-dl-size>≈ 185 МБ</span><span>Windows Server x64</span><span>SQL Server · PostgreSQL</span><span>Интерфейс: русский, английский</span><span data-dl-date></span></div>
         <div style="display:flex;flex-wrap:wrap;gap:12px">
@@ -638,9 +638,29 @@ Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
       <div class="card dl-side">
         <h3>Перед установкой</h3>
         <p>DBHealth распространяется <b>«как есть»</b>, без гарантий и без технической поддержки. Попробуйте сначала на тестовом стенде.</p>
-        <p>Сверьте контрольную сумму: <code>Get-FileHash .\DBHealth-0.2.0.zip</code> в PowerShell должен показать то же значение SHA-256.</p>
+        <p>Сверьте контрольную сумму: <code>Get-FileHash .\DBHealth-0.3.0.zip</code> в PowerShell должен показать то же значение SHA-256.</p>
         <p>Условия использования описаны в <a href="terms.html">лицензии</a>.</p>
       </div>
+    </div>
+    <div class="card versions" id="versions">
+      <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4h4"/></svg></span>Версии и что нового<span class="grow"></span><a class="hint" href="https://github.com/RodriguezGacha/dbhealth/releases" target="_blank" rel="noopener noreferrer">Все выпуски на GitHub</a></div>
+      <ol class="ver-list">
+        <li class="ver">
+          <div class="ver-h"><span class="badge acc">0.3.0</span><span class="muted">02.12.2026</span><span class="ver-new">последняя</span></div>
+          <ul>
+            <li>Хранилище DBHealth может быть на PostgreSQL: в установщике выбор СУБД, SQL Server или PostgreSQL.</li>
+            <li>Ответы и ошибки сервера на языке портала (RU/EN).</li>
+            <li>Внизу портала видно, сколько экземпляров СУБД заведено.</li>
+            <li>В README глава про REST API с примерами.</li>
+          </ul>
+        </li>
+        <li class="ver">
+          <div class="ver-h"><span class="badge">0.2.0</span><span class="muted">01.12.2026</span></div>
+          <ul>
+            <li>Первый публичный выпуск: мониторинг SQL Server и PostgreSQL, метрики ОС по WinRM, алерты, Query Insights, интерфейс RU/EN, бесплатно до 5 экземпляров СУБД.</li>
+          </ul>
+        </li>
+      </ol>
     </div>
   </div>
 </section>
@@ -672,7 +692,7 @@ Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
         <div class="row2">
           <div class="fld">
             <label for="fb-version">Версия DBHealth <span class="opt-l">(необязательно)</span></label>
-            <input class="inp" id="fb-version" name="version" maxlength="40" placeholder="0.2.0">
+            <input class="inp" id="fb-version" name="version" maxlength="40" placeholder="0.3.0">
           </div>
           <div class="fld">
             <label for="fb-email">Почта для ответа <span class="opt-l">(необязательно)</span></label>
@@ -729,7 +749,7 @@ Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
       </details>
       <details>
         <summary>Сколько хранится история?</summary>
-        <div class="a"><p>По умолчанию 365 дней, и для метрик, и для статистики запросов, и для размеров баз. Старые данные удаляет задание SQL Server Agent в хранилище.</p></div>
+        <div class="a"><p>По умолчанию 365 дней, и для метрик, и для статистики запросов, и для размеров баз. Старые данные удаляет задание SQL Server Agent, а при хранилище на PostgreSQL сама служба DBHealth.</p></div>
       </details>
       <details>
         <summary>Как обновиться на новую версию?</summary>
@@ -780,7 +800,7 @@ Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
       <a class="brand" href="./"><img src="../assets/img/logo.svg" alt="" width="30" height="30"><span>DB<span class="acc">Health</span></span></a>
       <p>Бесплатный мониторинг SQL Server и PostgreSQL, который работает в вашей сети.</p>
     </div>
-    <div><h4>Продукт</h4><ul><li><a href="#features">Возможности</a></li><li><a href="#scenarios">Сценарии</a></li><li><a href="#how">Как устроено</a></li><li><a href="#install">Установка</a></li><li><a href="#api">API</a></li></ul></div>
+    <div><h4>Продукт</h4><ul><li><a href="#features">Возможности</a></li><li><a href="#scenarios">Сценарии</a></li><li><a href="#how">Как устроено</a></li><li><a href="#install">Установка</a></li><li><a href="#api">API</a></li><li><a href="#versions">Версии</a></li></ul></div>
     <div><h4>Проект</h4><ul><li><a href="#download">Скачать</a></li><li><a href="#donate">Поддержать</a></li><li><a href="#feedback">Обратная связь</a></li><li hidden><a data-project-link href="#" target="_blank" rel="noopener noreferrer">Страница проекта</a></li></ul></div>
     <div><h4>Документы</h4><ul><li><a href="terms.html">Лицензия и условия</a></li><li><a href="terms.html#privacy">Конфиденциальность</a></li><li><a href="#faq">Вопросы и ответы</a></li></ul></div>
     <div class="copy"><span>© <span data-year>2026</span> DBHealth</span><span>Предоставляется «как есть», без гарантий и поддержки.</span><span>SQL Server и Windows являются товарными знаками Microsoft, PostgreSQL является товарным знаком PostgreSQL Community Association. Проект с ними не связан.</span></div>

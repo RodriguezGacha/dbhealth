@@ -414,6 +414,15 @@ button.tile:hover .dm-go, button.tile:focus-visible .dm-go { opacity: 1; transfo
 .dl-side { padding: 24px; display: grid; gap: 12px; align-content: start; }
 .dl-side h3 { font-size: 15px; }
 .dl-side p { font-size: 14px; color: var(--fg2); }
+.versions { margin-top: 24px; scroll-margin-top: 84px; }
+.versions .hd a.hint { color: var(--accent); }
+.ver-list { list-style: none; margin: 0; padding: 4px 18px 16px; display: grid; }
+.ver { padding: 12px 0; border-top: 1px solid var(--line); }
+.ver:first-child { border-top: 0; }
+.ver-h { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 13px; }
+.ver-new { font-size: 11.5px; font-weight: 600; color: var(--ok-fg); }
+.ver ul { margin: 0; padding-left: 18px; list-style: disc; display: grid; gap: 3px; font-size: 14px; color: var(--fg2); }
+@media (max-width: 640px) { .versions .hd { flex-wrap: wrap; row-gap: 2px; } .versions .hd .grow { display: none; } .versions .hd .hint { flex-basis: 100%; padding-left: 28px; } }
 
 /* ---------- Поддержать ---------- */
 .don { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 12px; }
