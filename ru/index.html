@@ -21,12 +21,12 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
-<link rel="stylesheet" href="../assets/site.css?v=0.3.0-2">
+<link rel="stylesheet" href="../assets/site.css?v=0.4.0-1">
 <script>(function(){try{var q=/[?&]theme=(light|dark)/.exec(location.search),t=q?q[1]:localStorage.getItem("dbhealth.site.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-<script src="../config.js?v=0.3.0-2" defer></script>
-<script src="../assets/qr.js?v=0.3.0-2" defer></script>
-<script src="../assets/site.js?v=0.3.0-2" defer></script>
-<script src="../assets/demo.js?v=0.3.0-2" defer></script>
+<script src="../config.js?v=0.4.0-1" defer></script>
+<script src="../assets/qr.js?v=0.4.0-1" defer></script>
+<script src="../assets/site.js?v=0.4.0-1" defer></script>
+<script src="../assets/demo.js?v=0.4.0-1" defer></script>
 </head>
 <body>
 
@@ -68,7 +68,7 @@
         <span class="badge ok">Бесплатно до 5 экземпляров</span>
         <span class="badge ms"><svg viewBox="0 0 24 24"><path d="M4 6v12c0 1.9 3.6 3.4 8 3.4s8-1.5 8-3.4V6" fill="#b3201e"/><ellipse cx="12" cy="6" rx="8" ry="3.2" fill="#e5483f"/><path d="M7.2 17.6c2.4-2.6 5.4.9 9.6-2.2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>SQL Server</span>
         <span class="badge pg"><svg viewBox="0 0 24 24"><circle cx="14.2" cy="9.8" r="6.6" fill="#336791" stroke="#fff" stroke-width="1.1"/><path d="M8.6 3.9c-3 0-5.1 2.6-5.1 6.1 0 3.6 2.3 6.4 5.1 6.4 1.7 0 2.7-1.4 2.7-3.2V7.4c0-2-1.1-3.5-2.7-3.5z" fill="#336791" stroke="#fff" stroke-width="1.1"/><circle cx="16.6" cy="8.2" r="1.05" fill="#fff"/></svg>PostgreSQL</span>
-        <span class="badge">Версия <span data-dl-version>0.3.0</span></span>
+        <span class="badge">Версия <span data-dl-version>0.4.0</span></span>
       </div>
       <h1>Видно, <span class="acc">что тормозит</span> в&nbsp;ваших базах и&nbsp;почему</h1>
       <p class="lead">Бесплатный монитор производительности SQL Server и PostgreSQL. Ставится на ваш сервер, данные не покидают вашу сеть.</p>
@@ -168,7 +168,7 @@
     <div class="show">
       <div class="txt">
         <h3>Хосты: процессор, память, диски, подкачка</h3>
-        <p>Метрики Windows собираются по WinRM HTTPS без агентов: загрузка CPU и памяти кольцами, заполнение дисков «цилиндрами», файл подкачки, сеть и дисковый ввод-вывод.</p>
+        <p>Метрики Windows собираются по WinRM HTTPS без агентов: загрузка CPU и памяти кольцами, заполнение дисков «цилиндрами», файл подкачки, сеть и дисковый ввод-вывод. Хосты Linux опрашиваются по SSH, тоже без агента.</p>
         <ul class="ticks">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg><span><b>«Показать…»</b> под кольцами покажет, какие процессы съели CPU и память за выбранный период.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg><span>Клик по диску откроет <b>файлы баз данных на этом диске</b>: видно, что именно его заполняет.</span></li>
@@ -350,7 +350,7 @@
       <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-6 4 3 6-8"/></svg></span><div><b>Performance Investigator</b><span>Дерево нагрузки: базы, пользователи, программы, машины, ожидания.</span></div></div>
       <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="5" rx="1.5"/><rect x="2.5" y="16.5" width="6" height="5" rx="1.5"/><rect x="15.5" y="16.5" width="6" height="5" rx="1.5"/><path d="M12 7.5v4M5.5 16.5v-2.5h13v2.5"/></svg></span><div><b>Always On и кластеры</b><span>Группы доступности, кластер FCI по сетевому имени, экземпляр сам «переезжает» при failover.</span></div></div>
       <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><div><b>PostgreSQL</b><span>Таблицы и vacuum, мёртвые строки, репликация, WAL, временные файлы, pg_locks.</span></div></div>
-      <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg></span><div><b>Хосты Windows</b><span>CPU, память, диски, подкачка, сеть и процессы по WinRM HTTPS, без агентов.</span></div></div>
+      <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg></span><div><b>Хосты Windows и Linux</b><span>CPU, память, диски, подкачка, сеть и процессы: Windows по WinRM HTTPS, Linux по SSH, без агентов.</span></div></div>
       <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg></span><div><b>Безопасность</b><span>Kerberos с откатом на NTLM, роли «Администратор» и «Чтение», аудит действий, пароли не хранятся.</span></div></div>
       <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0z"/><path d="M12 17v4"/></svg></span><div><b>REST API</b><span><code>/api/v1</code> с ключами API: данные для своих скриптов, ботов и других систем.</span></div></div>
       <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11L10 21.5l8.5-11H12z"/></svg></span><div><b>ИИ-оптимизатор</b><span>По желанию: совет по запросу от выбранного ИИ-сервиса. Выключен, пока его не включит администратор.</span></div></div>
@@ -527,8 +527,8 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V5.5"/><path d="M4 12v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V12"/></svg><div><b>SQL Server или PostgreSQL для хранилища</b>SQL Server с SQL Server Agent (задание обслуживания секций). PostgreSQL: порт 5432, вход Windows через gss/sspi в pg_hba (include_realm=0). Базу мастер создаст сам. В режиме «Только Kerberos» хранилище должно быть на другом сервере.</div></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.2-3.8 4.2-5.5 8-5.5s6.8 1.7 8 5.5"/></svg><div><b>Учётка служб</b>Доменная учётка или gMSA (<code>ДОМЕН\имя$</code>). Пароль вводится только в окне мастера.</div></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg><div><b>Сертификат HTTPS для портала</b>Из ЦС домена, файл PFX или самоподписанный для проверки. Всё выбирается в мастере.</div></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 5.8v5.7c0 4.6 3.1 8.3 7.5 9.7 4.4-1.4 7.5-5.1 7.5-9.7V5.8z"/><path d="m8.8 12 2.3 2.3 4.3-4.6"/></svg><div><b>Права на наблюдаемые серверы</b>SQL Server: VIEW SERVER STATE, VIEW ANY DEFINITION, CONNECT ANY DATABASE, чтение msdb. PostgreSQL: pg_monitor. Можно выдать из портала.</div></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><div><b>Для метрик ОС (по желанию)</b>WinRM HTTPS на порту 5986 с сертификатом доменного ЦС, учётка мониторинга в группах Remote Management Users и Performance Monitor Users.</div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 5.8v5.7c0 4.6 3.1 8.3 7.5 9.7 4.4-1.4 7.5-5.1 7.5-9.7V5.8z"/><path d="m8.8 12 2.3 2.3 4.3-4.6"/></svg><div><b>Права на наблюдаемые серверы</b>SQL Server: VIEW SERVER STATE, VIEW ANY DEFINITION, CONNECT ANY DATABASE, чтение msdb. PostgreSQL: pg_monitor. Можно выдать из портала или скриптами grant_monitor.sql из пакета. Вход доменной учёткой или логином СУБД с паролем.</div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><div><b>Для метрик ОС (по желанию)</b>WinRM HTTPS на порту 5986 с сертификатом доменного ЦС, учётка мониторинга в группах Remote Management Users и Performance Monitor Users. Linux: SSH на порту 22 и обычная учётка без root и sudo.</div></li>
           </ul>
         </div>
       </div>
@@ -536,7 +536,7 @@
         <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11L10 21.5l8.5-11H12z"/></svg></span>Шесть шагов</div>
         <div class="bd">
           <ol class="steps">
-            <li><b>Скачайте и распакуйте</b>Архив <span class="mono" data-dl-file>DBHealth-0.3.0.zip</span> на сервер, где будет работать DBHealth.</li>
+            <li><b>Скачайте и распакуйте</b>Архив <span class="mono" data-dl-file>DBHealth-0.4.0.zip</span> на сервер, где будет работать DBHealth.</li>
             <li><b>Запустите DBHealth.Setup.exe</b>Мастер пройдёт шаги «Начало → Хранилище → Учётка служб → Веб-портал → Администраторы → Установка». Кнопка «Далее» проверяет введённое; на сервере ничего не меняется до последнего шага.</li>
             <li><b>Откройте портал и добавьте серверы</b>«Добавить экземпляр»: SQL Server или PostgreSQL. Кластер FCI добавляется по сетевому имени. Не хватает прав? Кнопка «Выдать доступ…» там же.</li>
             <li><b>Включите метрики хостов</b>В пакете есть папка <code>winrm</code> со скриптами проверки и настройки. Сначала посмотрите план:
@@ -625,7 +625,7 @@ Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
       <div class="card dl-main">
         <div class="dl-file">
           <span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></span>
-          <div><b>DBHealth <span data-dl-version>0.3.0</span></b><span class="mono muted" data-dl-file>DBHealth-0.3.0.zip</span></div>
+          <div><b>DBHealth <span data-dl-version>0.4.0</span></b><span class="mono muted" data-dl-file>DBHealth-0.4.0.zip</span></div>
         </div>
         <div class="dl-meta"><span data-dl-size>≈ 185 МБ</span><span>Windows Server x64</span><span>SQL Server · PostgreSQL</span><span>Интерфейс: русский, английский</span><span data-dl-date></span></div>
         <div style="display:flex;flex-wrap:wrap;gap:12px">
@@ -645,18 +645,27 @@ Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
     <div class="card safe" id="safety">
       <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span>Как убедиться, что архив безопасен</div>
       <div class="safe-grid">
-        <div class="safe-it"><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14M5 15h14M10.5 4 8.5 20M15.5 4l-2 16"/></svg></span><div><b>Сверьте контрольную сумму</b><p>Выполните <code>Get-FileHash .\<span data-dl-file>DBHealth-0.3.0.zip</span></code> в PowerShell. SHA-256 должен совпасть со значением выше и с тем, что GitHub показывает рядом с файлом на <a data-dl-rel href="https://github.com/RodriguezGacha/dbhealth/releases" target="_blank" rel="noopener noreferrer">странице выпуска</a>.</p></div></div>
+        <div class="safe-it"><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14M5 15h14M10.5 4 8.5 20M15.5 4l-2 16"/></svg></span><div><b>Сверьте контрольную сумму</b><p>Выполните <code>Get-FileHash .\<span data-dl-file>DBHealth-0.4.0.zip</span></code> в PowerShell. SHA-256 должен совпасть со значением выше и с тем, что GitHub показывает рядом с файлом на <a data-dl-rel href="https://github.com/RodriguezGacha/dbhealth/releases/latest" target="_blank" rel="noopener noreferrer">странице выпуска</a>.</p></div></div>
         <div class="safe-it" data-vt-item><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><circle cx="11.5" cy="11.5" r="2.8"/><path d="m13.6 13.6 2.2 2.2"/></svg></span><div><b>Проверка антивирусами</b><p>Откройте <a data-vt-link href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">отчёт VirusTotal</a> по этому самому файлу: там вердикты более 60 антивирусов. Можно и самостоятельно загрузить туда архив.</p></div></div>
         <div class="safe-it"><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><div><b>Что меняет установщик</b><p>Две службы Windows: DBHealth.Api (портал и API) и DBHealth.Collector; база хранилища на вашем SQL Server или PostgreSQL; одно входящее правило брандмауэра для порта портала (профиль «Домен»); сертификат HTTPS, если вы его выберете. При удалении убираются службы, правило и программа; база и журналы остаются.</p></div></div>
-        <div class="safe-it"><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/><path d="m4.5 4.5 15 15"/></svg></span><div><b>Никуда не отправляет данные</b><p>Нет телеметрии, проверки обновлений и рекламы, портал ничего не загружает из интернета. DBHealth подключается только к серверам, которые вы добавили (SQL Server, PostgreSQL, хосты Windows по WinRM), и к своему хранилищу. Необязательный ИИ-помощник по запросам выключен по умолчанию и отправляет данные только выбранному вами провайдеру с вашим ключом.</p></div></div>
+        <div class="safe-it"><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/><path d="m4.5 4.5 15 15"/></svg></span><div><b>Никуда не отправляет данные</b><p>Нет телеметрии, проверки обновлений и рекламы, портал ничего не загружает из интернета. DBHealth подключается только к серверам, которые вы добавили (SQL Server, PostgreSQL, хосты Windows по WinRM, хосты Linux по SSH), и к своему хранилищу. Необязательный ИИ-помощник по запросам выключен по умолчанию и отправляет данные только выбранному вами провайдеру с вашим ключом.</p></div></div>
       </div>
       <div class="safe-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2h.01"/></svg><span>Файлы программы пока не подписаны цифровой подписью, поэтому Windows может показать «Неизвестный издатель» или окно SmartScreen. Сначала сверьте контрольную сумму, и если она совпала, нажмите «Подробнее» → «Выполнить в любом случае».</span></div>
     </div>
     <div class="card versions" id="versions">
-      <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4h4"/></svg></span>Версии и что нового<span class="grow"></span><a class="hint" href="https://github.com/RodriguezGacha/dbhealth/releases" target="_blank" rel="noopener noreferrer">Все выпуски на GitHub</a></div>
+      <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4h4"/></svg></span>Версии и что нового</div>
       <ol class="ver-list">
         <li class="ver">
-          <div class="ver-h"><span class="badge acc">0.3.0</span><span class="muted">02.12.2026</span><span class="ver-new">последняя</span></div>
+          <div class="ver-h"><span class="badge acc">0.4.0</span><span class="muted">02.12.2026</span><span class="ver-new">последняя</span></div>
+          <ul>
+            <li>Хосты Linux: CPU, память, диски, сеть, swap и процессы по SSH, без агента и без root.</li>
+            <li>Вход в СУБД логином SQL Server или ролью PostgreSQL с паролем, в том числе через PgBouncer.</li>
+            <li>Шифрование SSL/TLS для каждого экземпляра: если доступно, обязательно или с проверкой сертификата.</li>
+            <li>Проверка подключения при добавлении экземпляра показывает, каких прав не хватает; в пакете скрипты grant_monitor.sql.</li>
+          </ul>
+        </li>
+        <li class="ver">
+          <div class="ver-h"><span class="badge">0.3.0</span><span class="muted">02.12.2026</span></div>
           <ul>
             <li>Хранилище DBHealth может быть на PostgreSQL: в установщике выбор СУБД, SQL Server или PostgreSQL.</li>
             <li>Ответы и ошибки сервера на языке портала (RU/EN).</li>
@@ -702,7 +711,7 @@ Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
         <div class="row2">
           <div class="fld">
             <label for="fb-version">Версия DBHealth <span class="opt-l">(необязательно)</span></label>
-            <input class="inp" id="fb-version" name="version" maxlength="40" placeholder="0.3.0">
+            <input class="inp" id="fb-version" name="version" maxlength="40" placeholder="0.4.0">
           </div>
           <div class="fld">
             <label for="fb-email">Почта для ответа <span class="opt-l">(необязательно)</span></label>
@@ -747,7 +756,7 @@ Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
       </details>
       <details>
         <summary>Нужно ли ставить агенты на серверы баз данных?</summary>
-        <div class="a"><p>Нет. SQL Server и PostgreSQL опрашиваются по сети обычными запросами к системным представлениям. Метрики Windows собираются по WinRM HTTPS: на хосте нужно только включить листенер (для этого в пакете есть скрипт).</p></div>
+        <div class="a"><p>Нет. SQL Server и PostgreSQL опрашиваются по сети обычными запросами к системным представлениям. Метрики Windows собираются по WinRM HTTPS: на хосте нужно только включить листенер (для этого в пакете есть скрипт). Хосты Linux читаются по SSH обычной учёткой.</p></div>
       </details>
       <details>
         <summary>Насколько DBHealth нагружает наблюдаемые серверы?</summary>
@@ -755,7 +764,7 @@ Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
       </details>
       <details>
         <summary>Работает ли без домена Active Directory или на Linux?</summary>
-        <div class="a"><p>DBHealth рассчитан на Windows-сервер в домене: вход в портал, учётка служб и доступ к серверам построены на Kerberos/NTLM. Серверы PostgreSQL могут работать на любой ОС; метрики ОС пока собираются только с Windows-хостов.</p></div>
+        <div class="a"><p>DBHealth рассчитан на Windows-сервер в домене: вход в портал и учётка служб построены на Kerberos/NTLM. К наблюдаемым серверам можно подключаться и логином СУБД с паролем. Серверы PostgreSQL могут работать на любой ОС, а метрики ОС собираются и с Windows (WinRM), и с Linux (SSH).</p></div>
       </details>
       <details>
         <summary>Сколько хранится история?</summary>

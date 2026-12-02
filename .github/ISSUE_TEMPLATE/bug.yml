@@ -22,8 +22,8 @@ body:
     id: version
     attributes:
       label: Версия DBHealth / DBHealth version
-      description: Внизу слева в портале («Версия 0.3.0 · сборка …») / Bottom left of the portal
-      placeholder: "0.3.0"
+      description: Внизу слева в портале («Версия 0.4.0 · сборка …») / Bottom left of the portal
+      placeholder: "0.4.0"
     validations:
       required: true
   - type: dropdown
@@ -33,7 +33,7 @@ body:
       options:
         - Установка или обновление / Setup or upgrade
         - Обзор, экземпляры / Overview, instances
-        - Хосты (WinRM, CPU, память, диски) / Hosts (WinRM, CPU, memory, disks)
+        - Хосты (WinRM/SSH, CPU, память, диски) / Hosts (WinRM/SSH, CPU, memory, disks)
         - Query Insights / Query Explorer
         - Алерты / Alerts
         - Рост баз, резервные копии / Database growth, backups

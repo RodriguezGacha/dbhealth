@@ -22,12 +22,12 @@
 <link rel="alternate" hreflang="en" href="https://dbhealthmonitor.com/">
 <link rel="alternate" hreflang="x-default" href="https://dbhealthmonitor.com/">
 <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
-<link rel="stylesheet" href="assets/site.css?v=0.3.0-2">
+<link rel="stylesheet" href="assets/site.css?v=0.4.0-1">
 <script>(function(){try{var q=/[?&]theme=(light|dark)/.exec(location.search),t=q?q[1]:localStorage.getItem("dbhealth.site.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-<script src="config.js?v=0.3.0-2" defer></script>
-<script src="assets/qr.js?v=0.3.0-2" defer></script>
-<script src="assets/site.js?v=0.3.0-2" defer></script>
-<script src="assets/demo.js?v=0.3.0-2" defer></script>
+<script src="config.js?v=0.4.0-1" defer></script>
+<script src="assets/qr.js?v=0.4.0-1" defer></script>
+<script src="assets/site.js?v=0.4.0-1" defer></script>
+<script src="assets/demo.js?v=0.4.0-1" defer></script>
 </head>
 <body>
 
@@ -69,7 +69,7 @@
         <span class="badge ok">Free for up to 5 instances</span>
         <span class="badge ms"><svg viewBox="0 0 24 24"><path d="M4 6v12c0 1.9 3.6 3.4 8 3.4s8-1.5 8-3.4V6" fill="#b3201e"/><ellipse cx="12" cy="6" rx="8" ry="3.2" fill="#e5483f"/><path d="M7.2 17.6c2.4-2.6 5.4.9 9.6-2.2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>SQL Server</span>
         <span class="badge pg"><svg viewBox="0 0 24 24"><circle cx="14.2" cy="9.8" r="6.6" fill="#336791" stroke="#fff" stroke-width="1.1"/><path d="M8.6 3.9c-3 0-5.1 2.6-5.1 6.1 0 3.6 2.3 6.4 5.1 6.4 1.7 0 2.7-1.4 2.7-3.2V7.4c0-2-1.1-3.5-2.7-3.5z" fill="#336791" stroke="#fff" stroke-width="1.1"/><circle cx="16.6" cy="8.2" r="1.05" fill="#fff"/></svg>PostgreSQL</span>
-        <span class="badge">Version <span data-dl-version>0.3.0</span></span>
+        <span class="badge">Version <span data-dl-version>0.4.0</span></span>
       </div>
       <h1>See <span class="acc">what is slowing down</span> your databases, and why</h1>
       <p class="lead">Free performance monitoring for SQL Server and PostgreSQL. It runs on your own server, and your data never leaves your network.</p>
@@ -169,7 +169,7 @@
     <div class="show">
       <div class="txt">
         <h3>Hosts: CPU, memory, disks, paging file</h3>
-        <p>Windows metrics are collected over WinRM HTTPS with no agents: CPU and memory as rings, disk usage as cylinders, the paging file, network and disk I/O.</p>
+        <p>Windows metrics are collected over WinRM HTTPS with no agents: CPU and memory as rings, disk usage as cylinders, the paging file, network and disk I/O. Linux hosts are polled over SSH, also without an agent.</p>
         <ul class="ticks">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg><span><b>"Show…"</b> under the rings lists the processes that used CPU and memory in the selected period.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg><span>Click a disk to see the <b>database files on that drive</b> and what exactly is filling it.</span></li>
@@ -351,7 +351,7 @@
       <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-6 4 3 6-8"/></svg></span><div><b>Performance Investigator</b><span>Load tree: databases, users, applications, machines, waits.</span></div></div>
       <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="5" rx="1.5"/><rect x="2.5" y="16.5" width="6" height="5" rx="1.5"/><rect x="15.5" y="16.5" width="6" height="5" rx="1.5"/><path d="M12 7.5v4M5.5 16.5v-2.5h13v2.5"/></svg></span><div><b>Always On and clusters</b><span>Availability groups; an FCI is added by its network name and follows failover on its own.</span></div></div>
       <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><div><b>PostgreSQL</b><span>Tables and vacuum, dead tuples, replication, WAL, temp files, pg_locks.</span></div></div>
-      <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg></span><div><b>Windows hosts</b><span>CPU, memory, disks, paging, network and processes over WinRM HTTPS, no agents.</span></div></div>
+      <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg></span><div><b>Windows and Linux hosts</b><span>CPU, memory, disks, paging, network and processes: Windows over WinRM HTTPS, Linux over SSH, no agents.</span></div></div>
       <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg></span><div><b>Security</b><span>Kerberos with NTLM fallback, Administrator and Reader roles, an audit log, no stored passwords.</span></div></div>
       <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0z"/><path d="M12 17v4"/></svg></span><div><b>REST API</b><span><code>/api/v1</code> with API keys: data for your own scripts, bots and other systems.</span></div></div>
       <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11L10 21.5l8.5-11H12z"/></svg></span><div><b>AI optimizer</b><span>Optional advice on a query from an AI service you choose. Off until an administrator turns it on.</span></div></div>
@@ -523,8 +523,8 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V5.5"/><path d="M4 12v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V12"/></svg><div><b>SQL Server or PostgreSQL for storage</b>SQL Server with SQL Server Agent (it runs the partition maintenance job). PostgreSQL: port 5432, Windows sign-in via gss/sspi in pg_hba (include_realm=0). The wizard creates the database. In "Kerberos only" mode the storage must be on another server.</div></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.2-3.8 4.2-5.5 8-5.5s6.8 1.7 8 5.5"/></svg><div><b>Service account</b>A domain account or gMSA (<code>DOMAIN\name$</code>). The password is entered only in the wizard window.</div></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg><div><b>HTTPS certificate for the portal</b>From your domain CA, a PFX file or self-signed for testing. You pick it in the wizard.</div></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 5.8v5.7c0 4.6 3.1 8.3 7.5 9.7 4.4-1.4 7.5-5.1 7.5-9.7V5.8z"/><path d="m8.8 12 2.3 2.3 4.3-4.6"/></svg><div><b>Permissions on monitored servers</b>SQL Server: VIEW SERVER STATE, VIEW ANY DEFINITION, CONNECT ANY DATABASE, read on msdb. PostgreSQL: pg_monitor. Can be granted from the portal.</div></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><div><b>For OS metrics (optional)</b>WinRM HTTPS on port 5986 with a domain CA certificate; the monitoring account in Remote Management Users and Performance Monitor Users.</div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 5.8v5.7c0 4.6 3.1 8.3 7.5 9.7 4.4-1.4 7.5-5.1 7.5-9.7V5.8z"/><path d="m8.8 12 2.3 2.3 4.3-4.6"/></svg><div><b>Permissions on monitored servers</b>SQL Server: VIEW SERVER STATE, VIEW ANY DEFINITION, CONNECT ANY DATABASE, read on msdb. PostgreSQL: pg_monitor. Can be granted from the portal or with the grant_monitor.sql scripts in the package. Sign-in with a domain account or a DBMS login and password.</div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><div><b>For OS metrics (optional)</b>WinRM HTTPS on port 5986 with a domain CA certificate; the monitoring account in Remote Management Users and Performance Monitor Users. Linux: SSH on port 22 and an ordinary account without root or sudo.</div></li>
           </ul>
         </div>
       </div>
@@ -532,7 +532,7 @@
         <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11L10 21.5l8.5-11H12z"/></svg></span>Six steps</div>
         <div class="bd">
           <ol class="steps">
-            <li><b>Download and unpack</b>Put <span class="mono" data-dl-file>DBHealth-0.3.0.zip</span> on the server that will run DBHealth.</li>
+            <li><b>Download and unpack</b>Put <span class="mono" data-dl-file>DBHealth-0.4.0.zip</span> on the server that will run DBHealth.</li>
             <li><b>Run DBHealth.Setup.exe</b>The wizard walks through Start, Storage, Service account, Web portal, Administrators and Install. "Next" validates your input; nothing changes on the server until the last step.</li>
             <li><b>Open the portal and add servers</b>"Add instance" for SQL Server or PostgreSQL. A failover cluster is added by its network name. Missing permissions? The "Grant access…" button is right there.</li>
             <li><b>Turn on host metrics</b>The package has a <code>winrm</code> folder with check and setup scripts. Review the plan first:
@@ -621,7 +621,7 @@ Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
       <div class="card dl-main">
         <div class="dl-file">
           <span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></span>
-          <div><b>DBHealth <span data-dl-version>0.3.0</span></b><span class="mono muted" data-dl-file>DBHealth-0.3.0.zip</span></div>
+          <div><b>DBHealth <span data-dl-version>0.4.0</span></b><span class="mono muted" data-dl-file>DBHealth-0.4.0.zip</span></div>
         </div>
         <div class="dl-meta"><span data-dl-size>≈ 185 MB</span><span>Windows Server x64</span><span>SQL Server · PostgreSQL</span><span>Interface: English, Russian</span><span data-dl-date></span></div>
         <div style="display:flex;flex-wrap:wrap;gap:12px">
@@ -641,18 +641,27 @@ Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
     <div class="card safe" id="safety">
       <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span>Is the download safe? Check it yourself</div>
       <div class="safe-grid">
-        <div class="safe-it"><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14M5 15h14M10.5 4 8.5 20M15.5 4l-2 16"/></svg></span><div><b>Compare the checksum</b><p>Run <code>Get-FileHash .\<span data-dl-file>DBHealth-0.3.0.zip</span></code> in PowerShell. The SHA-256 must match the value above and the one GitHub shows next to the file on the <a data-dl-rel href="https://github.com/RodriguezGacha/dbhealth/releases" target="_blank" rel="noopener noreferrer">release page</a>.</p></div></div>
+        <div class="safe-it"><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14M5 15h14M10.5 4 8.5 20M15.5 4l-2 16"/></svg></span><div><b>Compare the checksum</b><p>Run <code>Get-FileHash .\<span data-dl-file>DBHealth-0.4.0.zip</span></code> in PowerShell. The SHA-256 must match the value above and the one GitHub shows next to the file on the <a data-dl-rel href="https://github.com/RodriguezGacha/dbhealth/releases/latest" target="_blank" rel="noopener noreferrer">release page</a>.</p></div></div>
         <div class="safe-it" data-vt-item><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><circle cx="11.5" cy="11.5" r="2.8"/><path d="m13.6 13.6 2.2 2.2"/></svg></span><div><b>Antivirus scan</b><p>Open the <a data-vt-link href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">VirusTotal report</a> for this exact file: it shows the verdicts of more than 60 antivirus engines. You can also upload the archive there yourself.</p></div></div>
         <div class="safe-it"><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><div><b>What the installer changes</b><p>Two Windows services, DBHealth.Api (portal and API) and DBHealth.Collector; the storage database in your SQL Server or PostgreSQL; one inbound firewall rule for the portal port (Domain profile); an HTTPS certificate if you choose one. Uninstall removes the services, the rule and the program; the database and logs stay.</p></div></div>
-        <div class="safe-it"><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/><path d="m4.5 4.5 15 15"/></svg></span><div><b>No phoning home</b><p>No telemetry, no update checks, no ads, and the portal loads nothing from the internet. DBHealth connects only to the servers you add (SQL Server, PostgreSQL, Windows hosts over WinRM) and to its storage. The optional AI query advisor is off by default and sends data only to the provider you pick, with your own key.</p></div></div>
+        <div class="safe-it"><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/><path d="m4.5 4.5 15 15"/></svg></span><div><b>No phoning home</b><p>No telemetry, no update checks, no ads, and the portal loads nothing from the internet. DBHealth connects only to the servers you add (SQL Server, PostgreSQL, Windows hosts over WinRM, Linux hosts over SSH) and to its storage. The optional AI query advisor is off by default and sends data only to the provider you pick, with your own key.</p></div></div>
       </div>
       <div class="safe-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2h.01"/></svg><span>The program files are not code-signed yet, so Windows may show "Unknown publisher" or a SmartScreen window. Compare the checksum first; if it matches, choose "More info" → "Run anyway".</span></div>
     </div>
     <div class="card versions" id="versions">
-      <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4h4"/></svg></span>Versions and what's new<span class="grow"></span><a class="hint" href="https://github.com/RodriguezGacha/dbhealth/releases" target="_blank" rel="noopener noreferrer">All releases on GitHub</a></div>
+      <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4h4"/></svg></span>Versions and what's new</div>
       <ol class="ver-list">
         <li class="ver">
-          <div class="ver-h"><span class="badge acc">0.3.0</span><span class="muted">Dec 2, 2026</span><span class="ver-new">latest</span></div>
+          <div class="ver-h"><span class="badge acc">0.4.0</span><span class="muted">Dec 2, 2026</span><span class="ver-new">latest</span></div>
+          <ul>
+            <li>Linux hosts: CPU, memory, disks, network, swap and processes over SSH, no agent and no root.</li>
+            <li>DBMS sign-in with a SQL Server login or a PostgreSQL role and password, also through PgBouncer.</li>
+            <li>SSL/TLS encryption per instance: if available, required, or with certificate validation.</li>
+            <li>Connection test when adding an instance shows which permissions are missing; grant_monitor.sql scripts in the package.</li>
+          </ul>
+        </li>
+        <li class="ver">
+          <div class="ver-h"><span class="badge">0.3.0</span><span class="muted">Dec 2, 2026</span></div>
           <ul>
             <li>The DBHealth storage can now be PostgreSQL: the installer lets you choose SQL Server or PostgreSQL.</li>
             <li>Server messages and errors follow the portal language (RU/EN).</li>
@@ -698,7 +707,7 @@ Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
         <div class="row2">
           <div class="fld">
             <label for="fb-version">DBHealth version <span class="opt-l">(optional)</span></label>
-            <input class="inp" id="fb-version" name="version" maxlength="40" placeholder="0.3.0">
+            <input class="inp" id="fb-version" name="version" maxlength="40" placeholder="0.4.0">
           </div>
           <div class="fld">
             <label for="fb-email">Email for a reply <span class="opt-l">(optional)</span></label>
@@ -747,7 +756,7 @@ Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
       </details>
       <details>
         <summary>Do I need agents on database servers?</summary>
-        <div class="a"><p>No. SQL Server and PostgreSQL are polled over the network with ordinary queries to system views. Windows metrics are collected over WinRM HTTPS; you only need to enable the listener on the host, and the package includes a script for that.</p></div>
+        <div class="a"><p>No. SQL Server and PostgreSQL are polled over the network with ordinary queries to system views. Windows metrics are collected over WinRM HTTPS; you only need to enable the listener on the host, and the package includes a script for that. Linux hosts are read over SSH with an ordinary account.</p></div>
       </details>
       <details>
         <summary>How much load does DBHealth put on monitored servers?</summary>
@@ -755,7 +764,7 @@ Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
       </details>
       <details>
         <summary>Does it work without Active Directory or on Linux?</summary>
-        <div class="a"><p>DBHealth is designed for a Windows server in a domain: portal sign-in, the service account and server access are built on Kerberos/NTLM. PostgreSQL servers can run on any OS; OS metrics are currently collected from Windows hosts only.</p></div>
+        <div class="a"><p>DBHealth is designed for a Windows server in a domain: portal sign-in and the service account are built on Kerberos/NTLM. Monitored servers can also be reached with a DBMS login and password. PostgreSQL servers can run on any OS, and OS metrics are collected from both Windows (WinRM) and Linux (SSH) hosts.</p></div>
       </details>
       <details>
         <summary>How long is history kept?</summary>
