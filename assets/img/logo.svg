@@ -1,24 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Знак DBHealth (master): тёмная плитка с синим ободком, светящийся цилиндр БД и линия пульса.
-       Тот же рисунок: web/src/ui.tsx Logo, DBPulse.Control Ui.cs DrawLogo (.ico, трей, окно). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Знак DBHealth (master): цилиндр БД и шесть узлов парка. Тот же рисунок: web/src/ui.tsx Logo,
+       DBPulse.Control Ui.cs DrawLogo (шапки окон). Значок приложения/favicon — favicon.svg = web/public/dbhealth.svg, Ui.cs DrawAppIcon. -->
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13284a"/><stop offset="1" stop-color="#070c18"/></linearGradient>
-    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4db8ff"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
-    <radialGradient id="glow"><stop offset="0" stop-color="#2f8cff" stop-opacity=".45"/><stop offset="1" stop-color="#2f8cff" stop-opacity="0"/></radialGradient>
-    <linearGradient id="body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b4fd6"/><stop offset=".5" stop-color="#39b4ff"/><stop offset="1" stop-color="#0b4fd6"/></linearGradient>
-    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4f6ff"/><stop offset="1" stop-color="#4fb6ff"/></linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6f9ce0"/>
+      <stop offset="1" stop-color="#2a4f94"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b9d2f6"/>
+      <stop offset="1" stop-color="#86aee8"/>
+    </linearGradient>
   </defs>
-  <rect x="1" y="1" width="62" height="62" rx="14" fill="url(#bg)" stroke="url(#rim)" stroke-width="1.6"/>
-  <circle cx="32" cy="31" r="24" fill="url(#glow)"/>
-  <path d="M17 15v32a15 5 0 0 0 30 0V15z" fill="url(#body)"/>
-  <g fill="none" stroke-width="1.6">
-    <path d="M17 25.7a15 5 0 0 0 30 0M17 36.3a15 5 0 0 0 30 0" stroke="#071430"/>
-    <path d="M17 27.1a15 5 0 0 0 30 0M17 37.7a15 5 0 0 0 30 0" stroke="#8fe0ff" stroke-width=".8" stroke-opacity=".55"/>
+  <g stroke="#a9c8f7" stroke-width="3" stroke-linecap="round">
+    <line x1="60" y1="60" x2="60" y2="16"/>
+    <line x1="60" y1="60" x2="98" y2="38"/>
+    <line x1="60" y1="60" x2="98" y2="82"/>
+    <line x1="60" y1="60" x2="60" y2="104"/>
+    <line x1="60" y1="60" x2="22" y2="82"/>
+    <line x1="60" y1="60" x2="22" y2="38"/>
   </g>
-  <ellipse cx="32" cy="15" rx="15" ry="5" fill="url(#top)"/>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M5 33h15l4-8 5 17 5-20 4 11h21" stroke="#06101f" stroke-width="5.5"/>
-    <path d="M5 33h15l4-8 5 17 5-20 4 11h21" stroke="#5fd4ff" stroke-width="3.6" stroke-opacity=".6"/>
-    <path d="M5 33h15l4-8 5 17 5-20 4 11h21" stroke="#fff" stroke-width="2"/>
-  </g>
+  <path d="M38 42 V78 A22 7 0 0 0 82 78 V42 Z" fill="url(#body)"/>
+  <path d="M38 54 A22 7 0 0 0 82 54 M38 66 A22 7 0 0 0 82 66" fill="none" stroke="#dbe8fb" stroke-opacity=".75" stroke-width="2"/>
+  <ellipse cx="60" cy="42" rx="22" ry="7" fill="url(#cap)"/>
+  <circle cx="60" cy="16" r="7.5" fill="#2f7cf6"/>
+  <circle cx="98" cy="38" r="7.5" fill="#2f7cf6"/>
+  <circle cx="98" cy="82" r="7.5" fill="#2f7cf6"/>
+  <circle cx="60" cy="104" r="7.5" fill="#79aaf6"/>
+  <circle cx="22" cy="82" r="7.5" fill="#79aaf6"/>
+  <circle cx="22" cy="38" r="7.5" fill="#2f7cf6"/>
 </svg>
