@@ -22,8 +22,8 @@ body:
     id: version
     attributes:
       label: Версия DBHealth / DBHealth version
-      description: Внизу слева в портале («Версия 0.4.0 · сборка …») / Bottom left of the portal
-      placeholder: "0.4.0"
+      description: Внизу слева в портале («Версия 0.4.1 · сборка …») / Bottom left of the portal
+      placeholder: "0.4.1"
     validations:
       required: true
   - type: dropdown
