@@ -22,4 +22,4 @@ body:
     id: version
     attributes:
       label: Версия DBHealth / DBHealth version
-      placeholder: "0.4.1"
+      placeholder: "0.4.2"

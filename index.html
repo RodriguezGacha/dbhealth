@@ -22,12 +22,12 @@
 <link rel="alternate" hreflang="en" href="https://dbhealthmonitor.com/">
 <link rel="alternate" hreflang="x-default" href="https://dbhealthmonitor.com/">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-<link rel="stylesheet" href="assets/site.css?v=0.4.1-2">
+<link rel="stylesheet" href="assets/site.css?v=0.4.2-1">
 <script>(function(){try{var q=/[?&]theme=(light|dark)/.exec(location.search),t=q?q[1]:localStorage.getItem("dbhealth.site.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-<script src="config.js?v=0.4.1-2" defer></script>
-<script src="assets/qr.js?v=0.4.1-2" defer></script>
-<script src="assets/site.js?v=0.4.1-2" defer></script>
-<script src="assets/demo.js?v=0.4.1-2" defer></script>
+<script src="config.js?v=0.4.2-1" defer></script>
+<script src="assets/qr.js?v=0.4.2-1" defer></script>
+<script src="assets/site.js?v=0.4.2-1" defer></script>
+<script src="assets/demo.js?v=0.4.2-1" defer></script>
 </head>
 <body>
 
@@ -69,7 +69,7 @@
         <span class="badge ok">Free for up to 5 instances</span>
         <span class="badge ms"><svg viewBox="0 0 24 24"><path d="M4 6v12c0 1.9 3.6 3.4 8 3.4s8-1.5 8-3.4V6" fill="#b3201e"/><ellipse cx="12" cy="6" rx="8" ry="3.2" fill="#e5483f"/><path d="M7.2 17.6c2.4-2.6 5.4.9 9.6-2.2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>SQL Server</span>
         <span class="badge pg"><svg viewBox="0 0 24 24"><circle cx="14.2" cy="9.8" r="6.6" fill="#336791" stroke="#fff" stroke-width="1.1"/><path d="M8.6 3.9c-3 0-5.1 2.6-5.1 6.1 0 3.6 2.3 6.4 5.1 6.4 1.7 0 2.7-1.4 2.7-3.2V7.4c0-2-1.1-3.5-2.7-3.5z" fill="#336791" stroke="#fff" stroke-width="1.1"/><circle cx="16.6" cy="8.2" r="1.05" fill="#fff"/></svg>PostgreSQL</span>
-        <span class="badge">Version <span data-dl-version>0.4.1</span></span>
+        <span class="badge">Version <span data-dl-version>0.4.2</span></span>
       </div>
       <h1>See <span class="acc">what is slowing down</span> your databases, and why</h1>
       <p class="lead">Free performance monitoring for SQL Server and PostgreSQL. It runs on your own server, and your data never leaves your network.</p>
@@ -532,7 +532,7 @@
         <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11L10 21.5l8.5-11H12z"/></svg></span>Six steps</div>
         <div class="bd">
           <ol class="steps">
-            <li><b>Download and unpack</b>Put <span class="mono" data-dl-file>DBHealth-0.4.1.zip</span> on the server that will run DBHealth.</li>
+            <li><b>Download and unpack</b>Put <span class="mono" data-dl-file>DBHealth-0.4.2.zip</span> on the server that will run DBHealth.</li>
             <li><b>Run DBHealth.Setup.exe</b>The wizard walks through Start, Storage, Service account, Web portal, Administrators and Install. "Next" validates your input; nothing changes on the server until the last step.</li>
             <li><b>Open the portal and add servers</b>"Add instance" for SQL Server or PostgreSQL. A failover cluster is added by its network name. Missing permissions? The "Grant access…" button is right there.</li>
             <li><b>Turn on host metrics</b>The package has a <code>winrm</code> folder with check and setup scripts. Review the plan first:
@@ -621,7 +621,7 @@ Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
       <div class="card dl-main">
         <div class="dl-file">
           <span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></span>
-          <div><b>DBHealth <span data-dl-version>0.4.1</span></b><span class="mono muted" data-dl-file>DBHealth-0.4.1.zip</span></div>
+          <div><b>DBHealth <span data-dl-version>0.4.2</span></b><span class="mono muted" data-dl-file>DBHealth-0.4.2.zip</span></div>
         </div>
         <div class="dl-meta"><span data-dl-size>≈ 185 MB</span><span>Windows Server x64</span><span>SQL Server · PostgreSQL</span><span>Interface: English, Russian</span><span data-dl-date></span></div>
         <div style="display:flex;flex-wrap:wrap;gap:12px">
@@ -641,7 +641,7 @@ Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
     <div class="card safe" id="safety">
       <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span>Is the download safe? Check it yourself</div>
       <div class="safe-grid">
-        <div class="safe-it"><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14M5 15h14M10.5 4 8.5 20M15.5 4l-2 16"/></svg></span><div><b>Compare the checksum</b><p>Run <code>Get-FileHash .\<span data-dl-file>DBHealth-0.4.1.zip</span></code> in PowerShell. The SHA-256 must match the value above and the one GitHub shows next to the file on the <a data-dl-rel href="https://github.com/RodriguezGacha/dbhealth/releases/latest" target="_blank" rel="noopener noreferrer">release page</a>.</p></div></div>
+        <div class="safe-it"><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14M5 15h14M10.5 4 8.5 20M15.5 4l-2 16"/></svg></span><div><b>Compare the checksum</b><p>Run <code>Get-FileHash .\<span data-dl-file>DBHealth-0.4.2.zip</span></code> in PowerShell. The SHA-256 must match the value above and the one GitHub shows next to the file on the <a data-dl-rel href="https://github.com/RodriguezGacha/dbhealth/releases/latest" target="_blank" rel="noopener noreferrer">release page</a>.</p></div></div>
         <div class="safe-it" data-vt-item><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><circle cx="11.5" cy="11.5" r="2.8"/><path d="m13.6 13.6 2.2 2.2"/></svg></span><div><b>Antivirus scan</b><p>Open the <a data-vt-link href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">VirusTotal report</a> for this exact file: it shows the verdicts of more than 60 antivirus engines. You can also upload the archive there yourself.</p></div></div>
         <div class="safe-it"><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><div><b>What the installer changes</b><p>Two Windows services, DBHealth.Api (portal and API) and DBHealth.Collector; the storage database in your SQL Server or PostgreSQL; one inbound firewall rule for the portal port (Domain profile); an HTTPS certificate if you choose one. Uninstall removes the services, the rule and the program; the database and logs stay.</p></div></div>
         <div class="safe-it"><span class="ic-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/><path d="m4.5 4.5 15 15"/></svg></span><div><b>No phoning home</b><p>No telemetry, no update checks, no ads, and the portal loads nothing from the internet. DBHealth connects only to the servers you add (SQL Server, PostgreSQL, Windows hosts over WinRM, Linux hosts over SSH) and to its storage. The optional AI query advisor is off by default and sends data only to the provider you pick, with your own key.</p></div></div>
@@ -652,7 +652,14 @@ Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
       <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4h4"/></svg></span>Versions and what's new</div>
       <ol class="ver-list">
         <li class="ver">
-          <div class="ver-h"><span class="badge acc">0.4.1</span><span class="muted">Dec 3, 2026</span><span class="ver-new">latest</span></div>
+          <div class="ver-h"><span class="badge acc">0.4.2</span><span class="muted">Dec 3, 2026</span><span class="ver-new">latest</span></div>
+          <ul>
+            <li>New logo in the portal, installer, control panel and tray.</li>
+            <li>7–30 day reports are faster with SQL Server storage: parallel reads and a 120-second timeout.</li>
+          </ul>
+        </li>
+        <li class="ver">
+          <div class="ver-h"><span class="badge">0.4.1</span><span class="muted">Dec 3, 2026</span></div>
           <ul>
             <li>One DBMS switch in the sidebar: all, SQL Server or PostgreSQL, for every section of the portal.</li>
             <li>Linux host disks: click a mount point to see PostgreSQL databases, tablespaces, WAL, temporary files and logs on it.</li>
@@ -716,7 +723,7 @@ Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
         <div class="row2">
           <div class="fld">
             <label for="fb-version">DBHealth version <span class="opt-l">(optional)</span></label>
-            <input class="inp" id="fb-version" name="version" maxlength="40" placeholder="0.4.1">
+            <input class="inp" id="fb-version" name="version" maxlength="40" placeholder="0.4.2">
           </div>
           <div class="fld">
             <label for="fb-email">Email for a reply <span class="opt-l">(optional)</span></label>
