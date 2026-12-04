@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DBHealth: free SQL Server and PostgreSQL monitoring</title>
+<title>DBHealth: free SQL Server and PostgreSQL monitoring tool</title>
 <meta name="description" content="DBHealth is free, self-hosted performance monitoring for SQL Server and PostgreSQL: fleet overview, heavy queries, waits and blocking, host CPU, memory and disks, database growth, alerts and backups.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="DBHealth: SQL Server and PostgreSQL monitoring">
@@ -12,28 +12,57 @@
 <meta property="og:site_name" content="DBHealth">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://dbhealthmonitor.com/">
-<meta property="og:image" content="https://dbhealthmonitor.com/assets/img/og-en.png?v=0.4.2-1">
+<meta property="og:image" content="https://dbhealthmonitor.com/assets/img/og-en.png?v=0.4.2-2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="yandex-verification" content="03a7d9bfb9283baf">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "DBHealth",
+  "url": "https://dbhealthmonitor.com/",
+  "description": "Free self-hosted performance monitoring for SQL Server and PostgreSQL: fleet overview, heavy queries, waits and blocking, host CPU, memory and disks, alerts and backups.",
+  "inLanguage": "en",
+  "applicationCategory": "DeveloperApplication",
+  "applicationSubCategory": "Database performance monitoring",
+  "operatingSystem": "Windows Server",
+  "downloadUrl": "https://dbhealthmonitor.com/#download",
+  "image": "https://dbhealthmonitor.com/assets/img/og-en.png",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "SQL Server monitoring",
+    "PostgreSQL monitoring",
+    "Heavy queries, waits and blocking",
+    "Windows and Linux host metrics",
+    "Alerts",
+    "Backups and database growth",
+    "REST API"
+  ]
+}
+</script>
 <link rel="canonical" href="https://dbhealthmonitor.com/">
 <link rel="alternate" hreflang="ru" href="https://dbhealthmonitor.com/ru/">
 <link rel="alternate" hreflang="en" href="https://dbhealthmonitor.com/">
 <link rel="alternate" hreflang="x-default" href="https://dbhealthmonitor.com/">
-<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=0.4.2-1">
-<link rel="stylesheet" href="assets/site.css?v=0.4.2-1">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=0.4.2-2">
+<link rel="stylesheet" href="assets/site.css?v=0.4.2-2">
 <script>(function(){try{var q=/[?&]theme=(light|dark)/.exec(location.search),t=q?q[1]:localStorage.getItem("dbhealth.site.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-<script src="config.js?v=0.4.2-1" defer></script>
-<script src="assets/qr.js?v=0.4.2-1" defer></script>
-<script src="assets/site.js?v=0.4.2-1" defer></script>
-<script src="assets/demo.js?v=0.4.2-1" defer></script>
+<script src="config.js?v=0.4.2-2" defer></script>
+<script src="assets/qr.js?v=0.4.2-2" defer></script>
+<script src="assets/site.js?v=0.4.2-2" defer></script>
+<script src="assets/demo.js?v=0.4.2-2" defer></script>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./" aria-label="DBHealth, back to top"><img src="assets/img/logo.svg?v=0.4.2-1" alt="" width="34" height="34"><span>DBHealth<small>database monitoring</small></span></a>
+    <a class="brand" href="./" aria-label="DBHealth, back to top"><img src="assets/img/logo.svg?v=0.4.2-2" alt="" width="34" height="34"><span>DBHealth<small>database monitoring</small></span></a>
     <nav class="menu" id="menu" aria-label="Sections">
       <a href="#features">Features</a>
       <a href="#scenarios">Use cases</a>
@@ -71,7 +100,7 @@
         <span class="badge pg"><svg viewBox="0 0 24 24"><circle cx="14.2" cy="9.8" r="6.6" fill="#336791" stroke="#fff" stroke-width="1.1"/><path d="M8.6 3.9c-3 0-5.1 2.6-5.1 6.1 0 3.6 2.3 6.4 5.1 6.4 1.7 0 2.7-1.4 2.7-3.2V7.4c0-2-1.1-3.5-2.7-3.5z" fill="#336791" stroke="#fff" stroke-width="1.1"/><circle cx="16.6" cy="8.2" r="1.05" fill="#fff"/></svg>PostgreSQL</span>
         <span class="badge">Version <span data-dl-version>0.4.2</span></span>
       </div>
-      <h1>See <span class="acc">what is slowing down</span> your databases, and why</h1>
+      <h1><span class="h1-k">SQL Server and PostgreSQL monitoring</span>See <span class="acc">what is slowing down</span> your databases, and why</h1>
       <p class="lead">Free performance monitoring for SQL Server and PostgreSQL. It runs on your own server, and your data never leaves your network.</p>
       <div class="cta">
         <a class="btn pri lg" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for free</a>
@@ -92,7 +121,7 @@
       </div>
       <div class="app">
         <aside class="app-side">
-          <div class="app-logo"><img src="assets/img/logo.svg?v=0.4.2-1" alt=""><span>DBHealth</span></div>
+          <div class="app-logo"><img src="assets/img/logo.svg?v=0.4.2-2" alt=""><span>DBHealth</span></div>
           <div class="app-nh">Monitoring</div>
           <div class="app-ni on" data-view="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="5" height="5" rx="1.2"/><rect x="9.5" y="3" width="5" height="5" rx="1.2" opacity=".55"/><rect x="16" y="3" width="5" height="5" rx="1.2"/><rect x="3" y="9.5" width="5" height="5" rx="1.2" opacity=".55"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2"/><rect x="16" y="9.5" width="5" height="5" rx="1.2" opacity=".55"/><rect x="3" y="16" width="5" height="5" rx="1.2"/><rect x="9.5" y="16" width="5" height="5" rx="1.2" opacity=".55"/><rect x="16" y="16" width="5" height="5" rx="1.2"/></svg>Overview</div>
           <div class="app-ni" data-view="instances"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V5.5"/><path d="M4 12v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V12"/></svg>Instances</div>
@@ -458,7 +487,7 @@
           </g>
 
           <rect x="420" y="44" width="320" height="270" rx="16" fill="color-mix(in srgb, var(--accent) 6%, var(--panel))" stroke="color-mix(in srgb, var(--accent) 45%, var(--line2))" stroke-width="1.5"/>
-          <image href="assets/img/logo.svg?v=0.4.2-1" x="440" y="60" width="30" height="30"/>
+          <image href="assets/img/logo.svg?v=0.4.2-2" x="440" y="60" width="30" height="30"/>
           <text x="480" y="81" fill="var(--fg)" font-size="16" font-weight="700">DBHealth server</text>
           <text x="440" y="108" fill="var(--muted)" font-size="12.5">Windows Server in a domain · .NET bundled</text>
           <rect x="440" y="124" width="280" height="76" rx="12" fill="var(--panel)" stroke="var(--line2)"/>
@@ -655,7 +684,7 @@ Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
           <div class="ver-h"><span class="badge acc">0.4.2</span><span class="muted">Dec 3, 2026</span><span class="ver-new">latest</span></div>
           <ul>
             <li>New logo in the portal, installer, control panel and tray.</li>
-            <li>7–30 day reports are faster with SQL Server storage: parallel reads and a 120-second timeout.</li>
+            <li>Reports for 7 to 30 days are faster with SQL Server storage: parallel reads and a 120-second timeout.</li>
           </ul>
         </li>
         <li class="ver">
@@ -832,7 +861,7 @@ Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
 <footer>
   <div class="wrap">
     <div>
-      <a class="brand" href="./"><img src="assets/img/logo.svg?v=0.4.2-1" alt="" width="30" height="30"><span>DBHealth</span></a>
+      <a class="brand" href="./"><img src="assets/img/logo.svg?v=0.4.2-2" alt="" width="30" height="30"><span>DBHealth</span></a>
       <p>Free SQL Server and PostgreSQL monitoring that runs inside your network.</p>
     </div>
     <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#scenarios">Use cases</a></li><li><a href="#how">How it works</a></li><li><a href="#install">Install</a></li><li><a href="#api">API</a></li><li><a href="#versions">Versions</a></li></ul></div>
