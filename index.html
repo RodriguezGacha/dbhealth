@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="DBHealth">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://dbhealthmonitor.com/">
-<meta property="og:image" content="https://dbhealthmonitor.com/assets/img/og-en.png?v=0.4.3-1">
+<meta property="og:image" content="https://dbhealthmonitor.com/assets/img/og-en.png?v=0.4.3-2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,19 +50,19 @@
 <link rel="alternate" hreflang="ru" href="https://dbhealthmonitor.com/ru/">
 <link rel="alternate" hreflang="en" href="https://dbhealthmonitor.com/">
 <link rel="alternate" hreflang="x-default" href="https://dbhealthmonitor.com/">
-<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=0.4.3-1">
-<link rel="stylesheet" href="assets/site.css?v=0.4.3-1">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=0.4.3-2">
+<link rel="stylesheet" href="assets/site.css?v=0.4.3-2">
 <script>(function(){try{var q=/[?&]theme=(light|dark)/.exec(location.search),t=q?q[1]:localStorage.getItem("dbhealth.site.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-<script src="config.js?v=0.4.3-1" defer></script>
-<script src="assets/qr.js?v=0.4.3-1" defer></script>
-<script src="assets/site.js?v=0.4.3-1" defer></script>
-<script src="assets/demo.js?v=0.4.3-1" defer></script>
+<script src="config.js?v=0.4.3-2" defer></script>
+<script src="assets/qr.js?v=0.4.3-2" defer></script>
+<script src="assets/site.js?v=0.4.3-2" defer></script>
+<script src="assets/demo.js?v=0.4.3-2" defer></script>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./" aria-label="DBHealth, back to top"><img src="assets/img/logo.svg?v=0.4.3-1" alt="" width="34" height="34"><span>DBHealth<small>database monitoring</small></span></a>
+    <a class="brand" href="./" aria-label="DBHealth, back to top"><img src="assets/img/logo.svg?v=0.4.3-2" alt="" width="34" height="34"><span>DBHealth<small>database monitoring</small></span></a>
     <nav class="menu" id="menu" aria-label="Sections">
       <a href="#features">Features</a>
       <a href="#scenarios">Use cases</a>
@@ -121,7 +121,7 @@
       </div>
       <div class="app">
         <aside class="app-side">
-          <div class="app-logo"><img src="assets/img/logo.svg?v=0.4.3-1" alt=""><span>DBHealth</span></div>
+          <div class="app-logo"><img src="assets/img/logo.svg?v=0.4.3-2" alt=""><span>DBHealth</span></div>
           <div class="app-nh">Monitoring</div>
           <div class="app-ni on" data-view="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="5" height="5" rx="1.2"/><rect x="9.5" y="3" width="5" height="5" rx="1.2" opacity=".55"/><rect x="16" y="3" width="5" height="5" rx="1.2"/><rect x="3" y="9.5" width="5" height="5" rx="1.2" opacity=".55"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2"/><rect x="16" y="9.5" width="5" height="5" rx="1.2" opacity=".55"/><rect x="3" y="16" width="5" height="5" rx="1.2"/><rect x="9.5" y="16" width="5" height="5" rx="1.2" opacity=".55"/><rect x="16" y="16" width="5" height="5" rx="1.2"/></svg>Overview</div>
           <div class="app-ni" data-view="instances"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V5.5"/><path d="M4 12v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V12"/></svg>Instances</div>
@@ -487,7 +487,7 @@
           </g>
 
           <rect x="420" y="44" width="320" height="270" rx="16" fill="color-mix(in srgb, var(--accent) 6%, var(--panel))" stroke="color-mix(in srgb, var(--accent) 45%, var(--line2))" stroke-width="1.5"/>
-          <image href="assets/img/logo.svg?v=0.4.3-1" x="440" y="60" width="30" height="30"/>
+          <image href="assets/img/logo.svg?v=0.4.3-2" x="440" y="60" width="30" height="30"/>
           <text x="480" y="81" fill="var(--fg)" font-size="16" font-weight="700">DBHealth server</text>
           <text x="440" y="108" fill="var(--muted)" font-size="12.5">Windows Server in a domain · .NET bundled</text>
           <rect x="440" y="124" width="280" height="76" rx="12" fill="var(--panel)" stroke="var(--line2)"/>
@@ -680,53 +680,61 @@ Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
     <div class="card versions" id="versions">
       <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4h4"/></svg></span>Versions and what's new</div>
       <ol class="ver-list">
-        <li class="ver">
-          <div class="ver-h"><span class="badge acc">0.4.3</span><span class="muted">Dec 7, 2026</span><span class="ver-new">latest</span></div>
-          <ul>
-            <li>"Administration → License" section: which license is in effect, instances used, key entry without a restart.</li>
-            <li>A key for more than 5 instances is free for now: request it through the feedback form, issued to your organization for a year.</li>
-            <li>The portal reminds you 30 days before the key expires.</li>
-          </ul>
+        <li class="ver" id="v0.4.3">
+          <details>
+            <summary class="ver-h"><span class="badge acc">0.4.3</span><span class="muted">Dec 7, 2026</span><span class="ver-new">latest</span><span class="ver-n muted">1 change</span><svg class="ver-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+            <ul>
+              <li>Maintenance release: nothing changed in monitoring, updating is optional.</li>
+            </ul>
+          </details>
         </li>
-        <li class="ver">
-          <div class="ver-h"><span class="badge">0.4.2</span><span class="muted">Dec 3, 2026</span></div>
-          <ul>
-            <li>New logo in the portal, installer, control panel and tray.</li>
-            <li>Reports for 7 to 30 days are faster with SQL Server storage: parallel reads and a 120-second timeout.</li>
-          </ul>
+        <li class="ver" id="v0.4.2">
+          <details>
+            <summary class="ver-h"><span class="badge">0.4.2</span><span class="muted">Dec 3, 2026</span><span class="ver-n muted">1 change</span><svg class="ver-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+            <ul>
+              <li>Charts and reports for 7–30 days load faster and no longer time out (SQL Server storage).</li>
+            </ul>
+          </details>
         </li>
-        <li class="ver">
-          <div class="ver-h"><span class="badge">0.4.1</span><span class="muted">Dec 3, 2026</span></div>
-          <ul>
-            <li>One DBMS switch in the sidebar: all, SQL Server or PostgreSQL, for every section of the portal.</li>
-            <li>Linux host disks: click a mount point to see PostgreSQL databases, tablespaces, WAL, temporary files and logs on it.</li>
-            <li>PostgreSQL performance in PostgreSQL terms (roles, application_name, PID, wait_event); plan analysis for queries with $1 parameters.</li>
-            <li>No false replica lag when the replica has caught up; the encryption check through PgBouncer is fixed.</li>
-          </ul>
+        <li class="ver" id="v0.4.1">
+          <details>
+            <summary class="ver-h"><span class="badge">0.4.1</span><span class="muted">Dec 3, 2026</span><span class="ver-n muted">4 changes</span><svg class="ver-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+            <ul>
+              <li>A sidebar switch shows all servers, only SQL Server or only PostgreSQL, across every section at once.</li>
+              <li>Linux host disks: click a mount point to see what PostgreSQL keeps there: databases, tablespaces, WAL, temporary files and logs.</li>
+              <li>PostgreSQL load is broken down by role, application_name, PID and wait_event; plan analysis also works for queries with $1…$n parameters.</li>
+              <li>Fixed: false lag on a replica that has caught up with the primary, and a false "not encrypted" when connecting through PgBouncer.</li>
+            </ul>
+          </details>
         </li>
-        <li class="ver">
-          <div class="ver-h"><span class="badge">0.4.0</span><span class="muted">Dec 2, 2026</span></div>
-          <ul>
-            <li>Linux hosts: CPU, memory, disks, network, swap and processes over SSH, no agent and no root.</li>
-            <li>DBMS sign-in with a SQL Server login or a PostgreSQL role and password, also through PgBouncer.</li>
-            <li>SSL/TLS encryption per instance: if available, required, or with certificate validation.</li>
-            <li>Connection test when adding an instance shows which permissions are missing; grant_monitor.sql scripts in the package.</li>
-          </ul>
+        <li class="ver" id="v0.4.0">
+          <details>
+            <summary class="ver-h"><span class="badge">0.4.0</span><span class="muted">Dec 2, 2026</span><span class="ver-n muted">4 changes</span><svg class="ver-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+            <ul>
+              <li>Linux hosts: CPU, memory, disks, network, swap and processes over SSH, no agent and no root.</li>
+              <li>DBMS sign-in with a SQL Server login or a PostgreSQL role and password, also through PgBouncer.</li>
+              <li>SSL/TLS encryption per instance: if available, required, or with certificate validation.</li>
+              <li>When you add an instance, the connection test shows which permissions are missing; grant_monitor.sql scripts are in the package.</li>
+            </ul>
+          </details>
         </li>
-        <li class="ver">
-          <div class="ver-h"><span class="badge">0.3.0</span><span class="muted">Dec 2, 2026</span></div>
-          <ul>
-            <li>The DBHealth storage can now be PostgreSQL: the installer lets you choose SQL Server or PostgreSQL.</li>
-            <li>Server messages and errors follow the portal language (RU/EN).</li>
-            <li>The portal footer shows how many DBMS instances are in use.</li>
-            <li>README: a REST API chapter with examples.</li>
-          </ul>
+        <li class="ver" id="v0.3.0">
+          <details>
+            <summary class="ver-h"><span class="badge">0.3.0</span><span class="muted">Dec 2, 2026</span><span class="ver-n muted">3 changes</span><svg class="ver-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+            <ul>
+              <li>DBHealth storage can run on PostgreSQL: choose SQL Server or PostgreSQL during installation.</li>
+              <li>Server messages and errors in the portal language (RU/EN).</li>
+              <li>The REST API is documented in the README, with examples.</li>
+            </ul>
+          </details>
         </li>
-        <li class="ver">
-          <div class="ver-h"><span class="badge">0.2.0</span><span class="muted">Dec 1, 2026</span></div>
-          <ul>
-            <li>First public release: SQL Server and PostgreSQL monitoring, OS metrics over WinRM, alerts, Query Insights, RU/EN interface, free for up to 5 DBMS instances.</li>
-          </ul>
+        <li class="ver" id="v0.2.0">
+          <details>
+            <summary class="ver-h"><span class="badge">0.2.0</span><span class="muted">Dec 1, 2026</span><span class="ver-n muted">1 change</span><svg class="ver-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+            <ul>
+              <li>First public release: SQL Server and PostgreSQL monitoring, OS metrics over WinRM, alerts, Query Insights, RU/EN interface, free for up to 5 DBMS instances.</li>
+            </ul>
+          </details>
         </li>
       </ol>
     </div>
@@ -887,7 +895,7 @@ Invoke-RestMethod "$base/metrics/latest?$q" -Headers $h</div>
 <footer>
   <div class="wrap">
     <div>
-      <a class="brand" href="./"><img src="assets/img/logo.svg?v=0.4.3-1" alt="" width="30" height="30"><span>DBHealth</span></a>
+      <a class="brand" href="./"><img src="assets/img/logo.svg?v=0.4.3-2" alt="" width="30" height="30"><span>DBHealth</span></a>
       <p>Free SQL Server and PostgreSQL monitoring that runs inside your network.</p>
     </div>
     <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#scenarios">Use cases</a></li><li><a href="#how">How it works</a></li><li><a href="#install">Install</a></li><li><a href="#api">API</a></li><li><a href="#versions">Versions</a></li></ul></div>

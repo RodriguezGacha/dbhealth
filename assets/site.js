@@ -316,6 +316,16 @@
   $$("[data-year]").forEach(function (e) { e.textContent = String(new Date().getFullYear()); });
 
   /* ---------- Появление при прокрутке ---------- */
+  // Версии свёрнуты; ссылка вида #v0.4.1 раскрывает нужную.
+  var openVer = function () {
+    var m = /^#v(\d+\.\d+\.\d+)$/.exec(location.hash);
+    var li = m && document.getElementById("v" + m[1]);
+    var d = li && li.querySelector("details");
+    if (d) { d.open = true; li.scrollIntoView({ block: "start" }); }
+  };
+  openVer();
+  window.addEventListener("hashchange", openVer);
+
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
     $$(".reveal").forEach(function (el) { io.observe(el); });
