@@ -16,10 +16,14 @@
     ru: {
       light: "Светлая тема", dark: "Тёмная тема", mb: "МБ", locale: "ru-RU",
       noLink: "Ссылка на архив ещё не опубликована", notSet: "ссылка не настроена",
-      cat: { bug: "Ошибка", idea: "Идея", question: "Вопрос", praise: "Похвала" },
+      cat: { bug: "Ошибка", idea: "Идея", question: "Вопрос", praise: "Похвала", license: "Запрос ключа (больше 5 экземпляров)" },
+      needOrg: "Укажите организацию: ключ выписывается на неё.", needCount: "Укажите, сколько экземпляров СУБД нужно: число или «без ограничения».",
+      needEmail: "Укажите почту: на неё придёт ключ.", licSent: "Спасибо! Запрос отправлен. Ключ придёт на указанную почту.",
+      licNoMail: "Запрос ключа отправляется только на почту автора, а форма пока не подключена к сервису отправки. Сообщение никуда не ушло.",
+      licEmailPh: "сюда придёт ключ", licTextPh: "Необязательно. Например, для каких серверов нужен ключ.", noComment: "(без комментария)",
       tooShort: "Опишите, пожалуйста, чуть подробнее, хотя бы парой предложений.",
       badEmail: "Похоже, в адресе почты опечатка. Поле необязательное, его можно оставить пустым.",
-      version: "Версия", noVersion: "не указана", replyTo: "Почта для ответа", category: "Категория", fromName: "Сайт DBHealth",
+      org: "Организация", cnt: "Экземпляров", version: "Версия", noVersion: "не указана", replyTo: "Почта для ответа", category: "Категория", fromName: "Сайт DBHealth",
       ghOpened: "GitHub открыт в новой вкладке. Проверьте текст и нажмите «Submit new issue». Задача будет публичной.",
       mailOpened: "Открываем почтовую программу. Если ничего не произошло, напишите на ",
       notConnected: "Форма пока не подключена к сервису отправки (настраивается в <code>config.js</code>). Сообщение никуда не ушло.",
@@ -33,10 +37,14 @@
     en: {
       light: "Light theme", dark: "Dark theme", mb: "MB", locale: "en-GB",
       noLink: "The download link has not been published yet", notSet: "link not set",
-      cat: { bug: "Bug", idea: "Idea", question: "Question", praise: "Praise" },
+      cat: { bug: "Bug", idea: "Idea", question: "Question", praise: "Praise", license: "Key request (more than 5 instances)" },
+      needOrg: "Enter your organization: the key is issued to it.", needCount: "Enter how many DBMS instances you need: a number or \u201cunlimited\u201d.",
+      needEmail: "Enter your email: the key is sent to it.", licSent: "Thank you! Your request has been sent. The key will arrive at the email you gave.",
+      licNoMail: "A key request goes only to the author's email, and the form is not connected to a delivery service yet. Nothing was sent.",
+      licEmailPh: "the key is sent here", licTextPh: "Optional. For example, which servers the key is for.", noComment: "(no comment)",
       tooShort: "Please add a little more detail, a couple of sentences at least.",
       badEmail: "The email address looks mistyped. The field is optional, you can leave it empty.",
-      version: "Version", noVersion: "not specified", replyTo: "Reply-to email", category: "Category", fromName: "DBHealth website",
+      org: "Organization", cnt: "Instances", version: "Version", noVersion: "not specified", replyTo: "Reply-to email", category: "Category", fromName: "DBHealth website",
       ghOpened: "GitHub opened in a new tab. Check the text and press “Submit new issue”. The issue will be public.",
       mailOpened: "Opening your mail app. If nothing happens, write to ",
       notConnected: "The form is not connected to a delivery service yet (set it in <code>config.js</code>). Nothing was sent.",
@@ -212,18 +220,58 @@
     var sendLabel = { github: T.btnGh, mailto: T.btnMail }[provider];
     if (sendLabel && btn) btn.lastChild.textContent = " " + sendLabel;
 
+    // Тема «Нужно больше 5 экземпляров»: свои обязательные поля, отправка только на почту (без GitHub).
+    var licBox = $("[data-lic]", form), fOrg = $("#fb-org"), fCnt = $("#fb-count"), fEm = $("#fb-email"), fTx = $("#fb-text");
+    var emPh = fEm ? fEm.placeholder : "", txPh = fTx ? fTx.placeholder : "";
+    var catNow = function () { var r = $("input[name=category]:checked", form); return r ? r.value : "idea"; };
+    var setTopic = function () {
+      var on = catNow() === "license";
+      if (licBox) licBox.hidden = !on;
+      $$("[data-lic-show]", form).forEach(function (e) { e.hidden = !on; });
+      $$("[data-lic-hide]", form).forEach(function (e) { e.hidden = on; });
+      if (fOrg) fOrg.required = on; if (fCnt) fCnt.required = on;
+      if (fEm) { fEm.required = on; fEm.placeholder = on ? T.licEmailPh : emPh; }
+      if (fTx) { fTx.required = !on; fTx.placeholder = on ? T.licTextPh : txPh; }
+    };
+    var pickTopic = function (t) {
+      var r = $('input[name=category][value="' + String(t).replace(/[^a-z]/g, "") + '"]', form);
+      if (!r) return false; r.checked = true; setTopic(); return true;
+    };
+    form.addEventListener("change", function (e) { if (e.target && e.target.name === "category") setTopic(); });
+    try { var qTopic = new URLSearchParams(location.search).get("topic"); if (qTopic) pickTopic(qTopic); } catch (e) { /* старый браузер */ }
+    document.addEventListener("click", function (ev) {
+      var a = ev.target.closest ? ev.target.closest("a[data-topic]") : null;
+      if (!a || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      if (!pickTopic(a.getAttribute("data-topic"))) return;
+      ev.preventDefault();
+      var sec = $("#feedback"); if (sec) sec.scrollIntoView();
+      var first = catNow() === "license" ? fOrg : fTx;
+      if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 450);
+    });
+    setTopic();
+
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var fd = new FormData(form);
       if (fd.get("botcheck")) return;                                   // ловушка для ботов
       var cat = fd.get("category") || "idea", text = String(fd.get("message") || "").trim();
       var email = String(fd.get("email") || "").trim(), version = String(fd.get("version") || "").trim();
-      if (text.length < 10) { show("bad", T.tooShort); $("#fb-text").focus(); return; }
-      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { show("bad", T.badEmail); $("#fb-email").focus(); return; }
-      var subject = "[DBHealth " + (version || "?") + "] " + T.cat[cat] + ": " + text.split("\n")[0].slice(0, 70);
-      var body = text + "\n\n---\n" + T.category + ": " + T.cat[cat] + "\n" + T.version + ": " + (version || T.noVersion) + (email ? "\n" + T.replyTo + ": " + email : "");
+      var isLic = cat === "license", okMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      var org = String(fd.get("organization") || "").trim().replace(/\s+/g, " "), cnt = String(fd.get("instances") || "").trim().replace(/\s+/g, " ");
+      if (isLic) {
+        if (!org) { show("bad", T.needOrg); fOrg.focus(); return; }
+        if (!cnt) { show("bad", T.needCount); fCnt.focus(); return; }
+        if (!okMail) { show("bad", T.needEmail); fEm.focus(); return; }
+      } else if (text.length < 10) { show("bad", T.tooShort); $("#fb-text").focus(); return; }
+      if (email && !okMail) { show("bad", T.badEmail); $("#fb-email").focus(); return; }
+      var subject = isLic
+        ? "DBHealth: запрос ключа, " + org.slice(0, 80) + ", " + cnt.slice(0, 20) + " экз."
+        : "[DBHealth " + (version || "?") + "] " + T.cat[cat] + ": " + text.split("\n")[0].slice(0, 70);
+      if (isLic) text = text || T.noComment;
+      var body = text + "\n\n---\n" + T.category + ": " + T.cat[cat] + (isLic ? "\n" + T.org + ": " + org + "\n" + T.cnt + ": " + cnt : "") +
+        "\n" + T.version + ": " + (version || T.noVersion) + (email ? "\n" + T.replyTo + ": " + email : "");
 
-      if (provider === "github" && ghOk) {
+      if (provider === "github" && ghOk && !isLic) {
         var label = { bug: "bug", idea: "enhancement", question: "question", praise: "feedback" }[cat];
         window.open(ghUrl + "/issues/new?title=" + encodeURIComponent(subject) + "&labels=" + encodeURIComponent(label) +
           "&body=" + encodeURIComponent(text + "\n\n---\n" + T.version + ": " + (version || T.noVersion)), "_blank", "noopener");
@@ -243,6 +291,10 @@
         url = "https://formspree.io/f/" + encodeURIComponent(F.formspreeId);
         payload = JSON.stringify({ _subject: subject, category: T.cat[cat], version: version, language: LANG, email: email || undefined, message: text });
       }
+      if (url && isLic) {
+        var pj = JSON.parse(payload); pj.organization = org; pj.instances = cnt; payload = JSON.stringify(pj);
+      }
+      if (!url && isLic) { show("info", T.licNoMail); return; }
       if (!url) {
         show("info", T.notConnected + (ghOk ? " " + T.tryGh + '<a href="' + esc(ghUrl) + '/issues/new/choose" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.' : ""));
         return;
@@ -251,7 +303,7 @@
       fetch(url, { method: "POST", headers: headers, body: payload })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.success !== false, j: j }; }); })
         .then(function (res) {
-          if (res.ok) { form.reset(); if (ver) ver.value = D.version || ""; show("ok", T.sent); }
+          if (res.ok) { form.reset(); if (ver) ver.value = D.version || ""; setTopic(); show("ok", isLic ? T.licSent : T.sent); }
           else show("bad", T.failed + (res.j && res.j.message ? ": " + esc(res.j.message) : "") + ". " + T.later);
         })
         .catch(function () { show("bad", T.offline); })
