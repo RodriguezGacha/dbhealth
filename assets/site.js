@@ -1,5 +1,5 @@
 /* Сайт DBHealth: тема, меню, языки, блоки из config.js (скачивание, пожертвования, обратная связь).
-   Без аналитики и cookies. В localStorage хранится только выбранная тема. */
+   Без cookies. Посещения считает GoatCounter, если в config.js указан его код. В localStorage хранится только выбранная тема. */
 (function () {
   "use strict";
   var C = window.DBH_CONFIG || {};
@@ -316,6 +316,19 @@
   $$("[data-year]").forEach(function (e) { e.textContent = String(new Date().getFullYear()); });
 
   /* ---------- Появление при прокрутке ---------- */
+  // Счётчик посещений: только на рабочем домене. Версия скрипта закреплена, целостность проверяет браузер (SRI).
+  var ST = C.stats || {};
+  if (/^[a-z0-9-]+$/i.test(ST.goatcounter || "") && location.hostname === ST.host) {
+    if (dlReady) $$("[data-dl-btn]").forEach(function (a) { a.setAttribute("data-goatcounter-click", "download-" + D.version); });
+    var gc = document.createElement("script");
+    gc.async = true;
+    gc.src = "https://gc.zgo.at/count.v5.js";
+    gc.crossOrigin = "anonymous";
+    gc.integrity = "sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ";
+    gc.setAttribute("data-goatcounter", "https://" + ST.goatcounter + ".goatcounter.com/count");
+    document.head.appendChild(gc);
+  }
+
   // Версии свёрнуты; ссылка вида #v0.4.1 раскрывает нужную.
   var openVer = function () {
     var m = /^#v(\d+\.\d+\.\d+)$/.exec(location.hash);

@@ -70,6 +70,13 @@ window.DBH_CONFIG = {
     email: ""                 // только для provider "mailto"
   },
 
+  /* ---------- Статистика посещений ----------
+   * GoatCounter (goatcounter.com): без cookies, IP-адрес не сохраняется.
+   * goatcounter: код сайта, то есть часть адреса <код>.goatcounter.com. Он публичный.
+   * Пустая строка: счётчик выключен, ничего не загружается. Считаются только посещения домена host.
+   */
+  stats: { goatcounter: "dbhealth",host: "dbhealthmonitor.com" },
+
   /* ---------- Прочее ---------- */
   // Ссылка на исходники или страницу проекта (необязательно).
   projectUrl: "",
