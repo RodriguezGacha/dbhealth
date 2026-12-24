@@ -129,7 +129,13 @@
     box.className = "code-box"; b.type = "button"; b.className = "code-copy"; b.textContent = T.copy; b.setAttribute("aria-live", "polite");
     pre.parentNode.insertBefore(box, pre); box.appendChild(pre); box.appendChild(b);
     b.addEventListener("click", function () {
-      navigator.clipboard.writeText(text).then(function () { b.textContent = T.copied; clearTimeout(timer); timer = setTimeout(function () { b.textContent = T.copy; }, 1800); }, function () { /* нет доступа к буферу: текст можно выделить */ });
+      var say = function (s) { b.textContent = s; clearTimeout(timer); timer = setTimeout(function () { b.textContent = T.copy; }, 2500); };
+      navigator.clipboard.writeText(text).then(function () { say(T.copied); }, function () {
+        // Буфер запрещён браузером: выделяем запрос, остаётся нажать Ctrl+C.
+        var r = document.createRange(); r.selectNodeContents(pre);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        say(T.copyFail);
+      });
     });
   });
 
