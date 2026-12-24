@@ -556,6 +556,13 @@ footer .copy { grid-column: 1 / -1; padding-top: 22px; border-top: 1px solid var
 .doc h2 { font-size: 22px; margin: 36px 0 10px; }
 .doc p, .doc li { color: var(--fg2); font-size: 15px; }
 .doc p + p { margin-top: 10px; }
+.doc .code { margin: 14px 0; padding: 14px 16px; }
+.doc .code + p, .doc .code-box + p { margin-top: 0; }
+.code-box { position: relative; margin: 14px 0; }
+.code-box .code { margin: 0; padding-top: 46px; }
+.code-copy { position: absolute; top: 9px; right: 9px; height: 28px; padding: 0 11px; border-radius: 7px; border: 1px solid var(--line2); background: var(--panel); color: var(--fg2); font: 550 12.5px var(--f-body); cursor: pointer; }
+.code-copy:hover { color: var(--fg); border-color: color-mix(in srgb, var(--accent) 55%, var(--line2)); }
+.doc p.doc-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .doc ul { padding-left: 22px; display: grid; gap: 6px; }
 .doc .ph { margin: 16px 0; padding: 14px 16px; border: 1px dashed color-mix(in srgb, var(--warn) 55%, var(--line2)); border-radius: 12px; background: color-mix(in srgb, var(--warn) 6%, var(--panel)); color: var(--warn-text); font-size: 14px; }
 .doc .tw { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }

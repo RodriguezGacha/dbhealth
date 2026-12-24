@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find the blocking session in SQL Server and PostgreSQL | DBHealth</title>
+<meta name="description" content="Ready-to-run queries that find the session blocking everyone else in SQL Server and PostgreSQL, what to do with a forgotten transaction, and how to keep it from happening again.">
+<meta property="og:title" content="How to find the blocking session in SQL Server and PostgreSQL">
+<meta property="og:description" content="Ready-to-run queries that find the session blocking everyone else in SQL Server and PostgreSQL, what to do with a forgotten transaction, and how to keep it from happening again.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DBHealth">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://dbhealthmonitor.com/blocking-sessions.html">
+<meta property="og:image" content="https://dbhealthmonitor.com/assets/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to find the blocking session in SQL Server and PostgreSQL",
+  "description": "Ready-to-run queries that find the session blocking everyone else in SQL Server and PostgreSQL, what to do with a forgotten transaction, and how to keep it from happening again.",
+  "inLanguage": "en",
+  "url": "https://dbhealthmonitor.com/blocking-sessions.html",
+  "mainEntityOfPage": "https://dbhealthmonitor.com/blocking-sessions.html",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "image": "https://dbhealthmonitor.com/assets/img/og-en.png",
+  "author": {
+    "@type": "Organization",
+    "name": "DBHealth",
+    "url": "https://dbhealthmonitor.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DBHealth",
+    "url": "https://dbhealthmonitor.com/"
+  }
+}
+</script>
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://dbhealthmonitor.com/blocking-sessions.html">
+<link rel="alternate" hreflang="ru" href="https://dbhealthmonitor.com/ru/blocking-sessions.html">
+<link rel="alternate" hreflang="en" href="https://dbhealthmonitor.com/blocking-sessions.html">
+<link rel="alternate" hreflang="x-default" href="https://dbhealthmonitor.com/blocking-sessions.html">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=0.4.7-2">
+<link rel="stylesheet" href="assets/site.css?v=0.4.7-2">
+<script>(function(){try{var q=/[?&]theme=(light|dark)/.exec(location.search),t=q?q[1]:localStorage.getItem("dbhealth.site.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<script src="config.js?v=0.4.7-2" defer></script>
+<script src="assets/site.js?v=0.4.7-2" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="DBHealth, home"><img src="assets/img/logo.svg?v=0.4.7-2" alt="" width="34" height="34"><span>DBHealth<small>database monitoring</small></span></a>
+    <span class="grow"></span>
+    <div class="top-tools">
+      <div class="lang" data-langs hidden></div>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      </button>
+      <a class="btn sm" href="./">Home</a>
+    </div>
+  </div>
+</header>
+
+<main class="doc">
+  <article class="wrap">
+    <h1>How to find the blocking session in SQL Server and PostgreSQL</h1>
+    <p class="muted"><time datetime="2026-12-24">December 24, 2026</time></p>
+
+    <p>Users say everything is frozen. The CPU is almost idle, the disks are quiet, and the queries just sit there. Often this is blocking: one session holds a row or a table, and the rest wait for it.</p>
+    <p>Finding the ones who wait is easy. Finding who they wait for is harder, because that session is often doing nothing at all.</p>
+
+    <h2 id="why">Why you can't see the culprit</h2>
+    <p>Most people start with <code>sys.dm_exec_requests</code>. It lists only the requests that are running right now.</p>
+    <p>Now picture an application that opened a transaction, updated a row and went off to wait for another service. Its query finished long ago, so it is not on the list. The transaction is still open and the row is still locked. The waiting sessions show its number, but you won't find it among the running requests.</p>
+
+    <h2 id="sql-server">SQL Server: find the head of the chain</h2>
+    <p>This query returns the sessions that block others and wait for nobody themselves:</p>
+    <pre class="code" data-copy-code tabindex="0">WITH b AS (
+    SELECT blocking_session_id AS head,
+           COUNT(*) AS waiters,
+           MAX(wait_time) / 1000 AS max_wait_s
+    FROM sys.dm_exec_requests
+    WHERE blocking_session_id &gt; 0
+      AND blocking_session_id &lt;&gt; session_id
+    GROUP BY blocking_session_id
+)
+SELECT s.session_id, s.status, s.open_transaction_count,
+       s.login_name, s.host_name, s.program_name,
+       s.last_request_end_time,
+       b.waiters, b.max_wait_s,
+       t.text AS last_sql
+FROM b
+JOIN sys.dm_exec_sessions s ON s.session_id = b.head
+LEFT JOIN sys.dm_exec_requests r ON r.session_id = s.session_id
+OUTER APPLY (SELECT TOP (1) c.most_recent_sql_handle
+             FROM sys.dm_exec_connections c
+             WHERE c.session_id = s.session_id) c
+OUTER APPLY sys.dm_exec_sql_text(c.most_recent_sql_handle) t
+WHERE ISNULL(r.blocking_session_id, 0) = 0
+ORDER BY b.waiters DESC;</pre>
+    <p>You need <code>VIEW SERVER STATE</code>. On SQL Server 2022 and later, <code>VIEW SERVER PERFORMANCE STATE</code> is enough.</p>
+    <p>Look at <code>status</code> and <code>open_transaction_count</code>. If you see <code>sleeping</code> and a number above zero, that is your forgotten transaction. <code>last_request_end_time</code> tells you when the session finished its last query.</p>
+    <p>Be careful with <code>last_sql</code>. It is the last query of the session, and the lock may come from an earlier one. Still, it is usually enough to recognize the place in the application.</p>
+    <p>The <code>waiters</code> column counts only the sessions that wait for this one directly. If others are queued behind them, the whole line is longer.</p>
+
+    <h2 id="postgresql">PostgreSQL: the same idea</h2>
+    <pre class="code" data-copy-code tabindex="0">SELECT a.pid, a.state, a.usename, a.application_name, a.client_addr,
+       now() - a.xact_start AS xact_age,
+       count(*) AS waiters,
+       left(a.query, 200) AS last_sql
+FROM pg_stat_activity w
+CROSS JOIN LATERAL (SELECT DISTINCT unnest(pg_blocking_pids(w.pid)) AS pid) p
+JOIN pg_stat_activity a ON a.pid = p.pid
+WHERE cardinality(pg_blocking_pids(a.pid)) = 0
+GROUP BY a.pid, a.state, a.usename, a.application_name,
+         a.client_addr, a.xact_start, a.query
+ORDER BY waiters DESC;</pre>
+    <p>To see other users' sessions in full you need the <code>pg_monitor</code> role.</p>
+    <p>The <code>idle in transaction</code> state means exactly the same thing: the transaction is open and no query is running. <code>xact_age</code> shows how long it has been hanging. Here, too, <code>waiters</code> counts only direct waiters.</p>
+    <p>Running this query by hand is fine. Think twice before you put <code>pg_blocking_pids</code> into a very frequent poll without measuring it: the <a href="https://www.postgresql.org/docs/current/functions-info.html" target="_blank" rel="noopener noreferrer">documentation</a> warns that frequent calls could affect performance.</p>
+
+    <h2 id="what-next">What to do with the session</h2>
+    <p>First find out whose it is. The login and the program are already in the result, along with the machine name or address. Sometimes it is a colleague who forgot to press COMMIT in SSMS, and one message solves it.</p>
+    <p>If you can't wait, end the session. In SQL Server that is <code>KILL 57</code>, in PostgreSQL <code>SELECT pg_terminate_backend(12345)</code>, with your own number instead. Everything the session has not committed will be rolled back. In SQL Server, rolling back a long load can take a long time too, and the locks stay until it is done.</p>
+    <p><code>pg_cancel_backend</code> won't help with <code>idle in transaction</code>. It cancels the current query, and there isn't one.</p>
+
+    <h2 id="prevent">How to keep it from happening again</h2>
+    <p>Look for code that calls another service or waits for a person inside a transaction. Move that part out of it.</p>
+    <p>In SQL Server, check <code>SET XACT_ABORT ON</code>. Without it, a client timeout can leave the transaction open unless the application rolls it back itself.</p>
+    <p>PostgreSQL has <code>idle_in_transaction_session_timeout</code>. It closes a session that holds a transaction for too long without doing anything. Start with a large value and a single role, so you don't break your nightly jobs.</p>
+
+    <h2 id="after">If it is already over</h2>
+    <p>The worst case: the complaint arrives an hour later and there is nothing left to look at. Both queries show only the current moment.</p>
+    <p>Some things can be switched on in advance. In SQL Server it is the <code>blocked process threshold</code> setting and the <code>blocked_process_report</code> event in Extended Events. In PostgreSQL it is <code>log_lock_waits</code>, which logs waits longer than <code>deadlock_timeout</code>. It is on by default in version 19; in older versions you turn it on yourself.</p>
+    <p>You can also save session snapshots on a schedule. That is what we do in DBHealth: once a second by default, including sleeping sessions that block somebody. Later you can open yesterday at 11:40 and see who was holding whom. It is free for up to 5 instances, and the data stays with you.</p>
+    <p class="doc-cta"><a class="btn pri" href="./#download">Download DBHealth</a><a class="btn" href="./#features">See what's inside</a></p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a class="brand" href="./"><img src="assets/img/logo.svg?v=0.4.7-2" alt="" width="30" height="30"><span>DBHealth</span></a></div>
+    <div class="copy"><span>© <span data-year>2026</span> DBHealth</span><span>Provided "as is", without warranty or support.</span></div>
+  </div>
+</footer>
+</body>
+</html>

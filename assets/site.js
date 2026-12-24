@@ -123,6 +123,16 @@
     langBox.hidden = false;
   }
 
+  /* ---------- Кнопка «Копировать» у запросов в статьях ---------- */
+  if (navigator.clipboard && window.isSecureContext) $$("[data-copy-code]").forEach(function (pre) {
+    var box = document.createElement("div"), b = document.createElement("button"), text = pre.textContent, timer;
+    box.className = "code-box"; b.type = "button"; b.className = "code-copy"; b.textContent = T.copy; b.setAttribute("aria-live", "polite");
+    pre.parentNode.insertBefore(box, pre); box.appendChild(pre); box.appendChild(b);
+    b.addEventListener("click", function () {
+      navigator.clipboard.writeText(text).then(function () { b.textContent = T.copied; clearTimeout(timer); timer = setTimeout(function () { b.textContent = T.copy; }, 1800); }, function () { /* нет доступа к буферу: текст можно выделить */ });
+    });
+  });
+
   /* ---------- Скачивание ---------- */
   var D = C.download || {};
   $$("[data-dl-version]").forEach(function (e) { e.textContent = D.version || ""; });
