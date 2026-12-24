@@ -7,16 +7,16 @@
 window.DBH_CONFIG = {
   /* ---------- Скачивание ---------- */
   download: {
-    version: "0.4.7",
-    file: "DBHealth-0.4.7.zip",
+    version: "0.4.9",
+    file: "DBHealth-0.4.9.zip",
     sizeMb: 191,
     // Прямая ссылка на архив, например
     // "https://github.com/<владелец>/<репозиторий>/releases/download/v0.2.0/DBHealth-0.2.0.zip"
-    url: "https://github.com/RodriguezGacha/dbhealth/releases/download/v0.4.7/DBHealth-0.4.7.zip",
+    url: "https://github.com/RodriguezGacha/dbhealth/releases/download/v0.4.9/DBHealth-0.4.9.zip",
     // Страница со списком изменений (GitHub Releases и т. п.), необязательно.
-    releaseNotesUrl: "https://github.com/RodriguezGacha/dbhealth/releases/tag/v0.4.7",
+    releaseNotesUrl: "https://github.com/RodriguezGacha/dbhealth/releases/tag/v0.4.9",
     // SHA-256 архива: по нему посетитель сверяет целостность файла.
-    sha256: "F34A5996460E2C653EFC27DAB874471FEBA8D7B15D4FF4285A3B73D3C14FC95E",
+    sha256: "C4CB27835964BD7F37AF1FF5C21A59315F1D41F9B2050069B60B48BA8C965A42",
     released: "2026-12-24"
   },
 
